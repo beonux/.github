@@ -267,10 +267,7 @@ def draw_hero(t: dict, cfg: dict) -> Doc:
     title = f"{h['eyebrow']}. {' '.join(h['headline'])} {' '.join(h['lede'])}"
     doc = Doc(W, 600, title)
     _panel(doc, t["panel"])
-    _glow(doc, "g", t["glow"], 1060, 300, 520, 0.28 if t["mode"] == "dark" else 0.18)
-    _glow(doc, "g2", t["glow2"], 140, 600, 640, 0.12 if t["mode"] == "dark" else 0.08)
-    _lattice(doc, t, 1072, 300)
-    # Plain Beonux 'b' mark on the right (no circle)
+    # Plain Beonux 'b' mark on the right (no circle, no background clutter)
     _plain_logo(doc, t["ink"], 1072, 300, 9.0)
 
     doc.text(88, 168, h["eyebrow"], 18, t["accent"], weight=600, tracking=0.14, upper=True)

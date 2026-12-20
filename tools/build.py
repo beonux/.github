@@ -152,6 +152,13 @@ def icon_uri(name: str) -> str:
     return "data:image/svg+xml;base64," + base64.b64encode(data).decode("ascii")
 
 
+@cache
+def logo_uri(fill: str) -> str:
+    svg = (ICONS_DIR / "distributor-logo.svg").read_text(encoding="utf-8")
+    svg = svg.replace('fill="#FFFFFF"', f'fill="{fill}"')
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
+
+
 def wrap_text(text: str, size: float, max_width: float, bold: bool = False) -> list[str]:
     factor = 0.56 if bold else 0.52
     lines: list[str] = []
@@ -255,11 +262,11 @@ def _lattice(doc: Doc, t: dict, cx: float, cy: float) -> None:
     doc.add(f'<g mask="url(#m)" fill="{t["accent"]}">{"".join(dots)}</g>')
 
 
-def _plain_logo(doc: Doc, fill: str, cx: float, cy: float, scale: float) -> None:
-    """Draw the plain Beonux 'b' mark without any enclosing circle."""
-    tx = cx - 6.5 * scale
-    ty = cy - 12.0 * scale
-    doc.add(f'<g transform="translate({tx:.2f} {ty:.2f}) scale({scale})"><path fill="{fill}" d="{BEONUX_LOGO_PATH}"/></g>')
+def _plain_logo(doc: Doc, fill: str, cx: float, cy: float, size: float) -> None:
+    """Draw the plain Beonux 'b' mark directly from beonux-icons distributor-logo.svg."""
+    x = cx - size / 2
+    y = cy - size / 2
+    doc.add(f'<image href="{logo_uri(fill)}" x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}"/>')
 
 
 def draw_hero(t: dict, cfg: dict) -> Doc:
@@ -268,7 +275,7 @@ def draw_hero(t: dict, cfg: dict) -> Doc:
     doc = Doc(W, 600, title)
     _panel(doc, t["panel"])
     # Plain Beonux 'b' mark on the right (no circle, no background clutter)
-    _plain_logo(doc, t["ink"], 1072, 300, 9.0)
+    _plain_logo(doc, t["ink"], 1072, 300, 220)
 
     doc.text(88, 168, h["eyebrow"], 18, t["accent"], weight=600, tracking=0.14, upper=True)
     for n, line in enumerate(h["headline"]):
@@ -341,7 +348,7 @@ def draw_spotlight(t: dict, sp: dict) -> Doc:
     _wallpaper_bg(doc, t["deep_wall"], 0.28 if t["mode"] == "light" else 0.22)
     _glow(doc, "sp", t["glow"], 1090, 230, 420, 0.36)
     # Plain Beonux 'b' mark (no circle)
-    _plain_logo(doc, t["deep_ink"], 1070, 235, 7.6)
+    _plain_logo(doc, t["deep_ink"], 1070, 235, 180)
 
     doc.text(88, 108, sp["eyebrow"], 16, t["deep_accent"], weight=600, tracking=0.14, upper=True)
     for n, line in enumerate(head):
@@ -512,7 +519,8 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
   body.force-light{{--bg:#ffffff;--fg:#0D0D18;--mute:#52546A;--rule:#D6D8E4;--chip:#F3F4F8;--accent:#4349C8;--sel:#0D0D18;--selfg:#F3F4F8;--wall:url('assets/wallpaper-light.jpg')}}
   body.force-dark{{--bg:#0D1117;--fg:#F3F4F8;--mute:#A4A6BE;--rule:#2A2B40;--chip:#161626;--accent:#9CA2FF;--sel:#F3F4F8;--selfg:#0D0D18;--wall:url('assets/wallpaper-dark.jpg')}}
   *{{box-sizing:border-box}}
-  body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 {FONT_SANS};transition:background .2s}}
+  body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 {FONT_SANS};transition:background .2s;position:relative}}
+  body::before{{content:"";position:fixed;inset:0;background-image:var(--wall);background-size:cover;background-position:center;opacity:.14;pointer-events:none;z-index:-1}}
   .bar{{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}}
   .bar-in{{max-width:1012px;margin:0 auto;padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}}
   .bar-title{{font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px}}

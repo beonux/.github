@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 124" width="960" height="124" role="img" aria-label="Bare-Metal Hardware and Live ISO Support">
+  <rect width="960" height="124" rx="16" fill="#151628" stroke="#2A2B45" stroke-width="1.5"/>
+  <text x="28" y="38" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#9CA2FF">03 · LIVE ISO &amp; BARE-METAL TARGETS</text>
+  <text x="28" y="66" font-family="Inter,system-ui,sans-serif" font-size="18" font-weight="700" fill="#F3F4F8">Geekom A9 (AMD Zen 5 · znver4)  ·  Apple MacBook Air 2019 (Intel T2 · x86-64-v3)</text>
+  <text x="28" y="94" font-family="Inter,system-ui,sans-serif" font-size="13.5" fill="#A2A6C2">Wayland live session with Stable (linux-cachyos), Apple T2 (linux-t2), and LTS kernels · Min 3 GB RAM, 30 GB disk, 8 GB+ USB.</text>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 74" width="960" height="74" role="img" aria-label="Operating System &amp; Live Media">
+  <text x="4" y="32" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#9CA2FF">01</text>
+  <text x="34" y="32" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="700" fill="#F3F4F8">Operating System &amp; Live Media</text>
+  <text x="4" y="58" font-family="Inter,system-ui,sans-serif" font-size="13.5" fill="#A2A6C2">Decoupled repositories for reproducible OS images, bootable live ISOs, system defaults, and atomic upgrades.</text>
+</svg>

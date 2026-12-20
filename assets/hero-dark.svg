@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 246" width="960" height="246" role="img" aria-label="beonux · Hermetic Arch Linux Desktop">
+  <defs>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9CA2FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0D0D18" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="246" rx="18" fill="#0D0D18" stroke="#2A2B45" stroke-width="1.5"/>
+  <rect width="960" height="246" rx="18" fill="url(#glow)"/>
+  <g transform="translate(48, 38)">
+  <rect x="0" y="0" width="56" height="56" rx="14" fill="#232544" stroke="#9CA2FF" stroke-width="1.5"/>
+  <path d="M19 13v30m0-17h11.5c4.7 0 8.5 3.8 8.5 8.5S35.2 43 30.5 43H19"
+        fill="none" stroke="#F3F4F8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <text x="122" y="72" font-family="Inter,system-ui,sans-serif" font-size="34" font-weight="700" fill="#F3F4F8" letter-spacing="-0.5">beonux</text>
+  <rect x="250" y="48" width="168" height="26" rx="13" fill="#232544" stroke="#9CA2FF" stroke-width="1"/>
+  <text x="334" y="65" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="600" fill="#9CA2FF">v0.0.1 · DUSK &amp; PORCELAIN</text>
+  <text x="48" y="136" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="600" fill="#F3F4F8">Hermetic Arch Linux Desktop. Built for Precision.</text>
+  <text x="48" y="172" font-family="Inter,system-ui,sans-serif" font-size="16" fill="#A2A6C2">Hermetic /usr (EROFS + dm-verity), Niri Wayland, Beonux Shell, and A/B</text><text x="48" y="196" font-family="Inter,system-ui,sans-serif" font-size="16" fill="#A2A6C2">rollback. Built for Geekom A9 and Apple Intel MacBook Air 2019.</text>
+</svg>

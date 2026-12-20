@@ -1,0 +1,99 @@
+[org]
+name = "beonux"
+title = "beonux · Hermetic Arch Linux Desktop"
+tagline = "Hermetic /usr (EROFS + dm-verity), Niri Wayland, Beonux Shell, and A/B rollback. Built for Geekom A9 and Apple Intel MacBook Air 2019."
+website = "https://beonux.org"
+github = "https://github.com/beonux"
+version = "0.0.1"
+
+[[links]]
+label = "beonux.org"
+url = "https://beonux.org"
+
+[[links]]
+label = "Live ISO"
+url = "https://github.com/beonux/beonux-iso"
+
+[[links]]
+label = "OS Assembly"
+url = "https://github.com/beonux/beonux-src"
+
+[[links]]
+label = "Settings"
+url = "https://github.com/beonux/beonux-settings"
+
+[[links]]
+label = "Upgrade"
+url = "https://github.com/beonux/beonux-upgrade"
+
+[[links]]
+label = "Shell"
+url = "https://github.com/sebastienrousseau/beonux-shell"
+
+[[links]]
+label = "Icons"
+url = "https://github.com/sebastienrousseau/beonux-icons"
+
+[[pillars]]
+value = "EROFS + Verity"
+label = "Hermetic /usr"
+
+[[pillars]]
+value = "A/B Rollback"
+label = "beonux-health"
+
+[[pillars]]
+value = "0 Open Ports"
+label = "Zero-Trust Base"
+
+[[pillars]]
+value = "Niri + Dusk"
+label = "Wayland Desktop"
+
+[[sections]]
+id = "os"
+number = "01"
+title = "Operating System & Live Media"
+subtitle = "Decoupled repositories for reproducible OS images, bootable live ISOs, system defaults, and atomic upgrades."
+
+[[sections.cards]]
+name = "beonux-src"
+tag = "mkosi · dm-verity"
+url = "https://github.com/beonux/beonux-src"
+desc = "Immutable OS assembly combining Arch/CachyOS, Niri, Beonux Shell, and signed UKIs."
+
+[[sections.cards]]
+name = "beonux-iso"
+tag = "archiso · Live USB"
+url = "https://github.com/beonux/beonux-iso"
+desc = "Wayland live/install ISO with Stable, LTS, and Apple T2 kernels plus online installer."
+
+[[sections.cards]]
+name = "beonux-settings"
+tag = "Dusk & Porcelain"
+url = "https://github.com/beonux/beonux-settings"
+desc = "Niri defaults, GTK/Qt/Kitty/Starship themes, Plymouth splash, sysctl, and nftables."
+
+[[sections.cards]]
+name = "beonux-upgrade"
+tag = "Rust · sysupdate"
+url = "https://github.com/beonux/beonux-upgrade"
+desc = "beonux-ctl, A/B systemd-sysupdate transfers, LUKS2+TPM2 repart, and health rollback."
+
+[[sections]]
+id = "desktop"
+number = "02"
+title = "Desktop Shell & Visual System"
+subtitle = "Purpose-built Wayland shell and icon themes crafted in Dusk and Porcelain."
+
+[[sections.cards]]
+name = "beonux-shell"
+tag = "Quickshell · QML"
+url = "https://github.com/sebastienrousseau/beonux-shell"
+desc = "Compact bar, floating dock, launcher, control centre, and 107 mapped Beonux symbols."
+
+[[sections.cards]]
+name = "beonux-icons"
+tag = "SVG · 16 Themes"
+url = "https://github.com/sebastienrousseau/beonux-icons"
+desc = "Inert, deterministic icon family in Dusk & Porcelain variants with full coverage."

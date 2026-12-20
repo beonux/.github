@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 96" width="960" height="96" role="img" aria-label="Discover Beonux OS">
+  <rect width="960" height="96" rx="16" fill="#232544" stroke="#9CA2FF" stroke-width="1.5"/>
+  <text x="32" y="44" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700" fill="#F3F4F8">Boot without modifying your drive, or install Beonux in minutes.</text>
+  <text x="32" y="70" font-family="Inter,system-ui,sans-serif" font-size="13.5" fill="#A2A6C2">Explore beonux-iso for Live USB images or beonux-src to build hermetic mkosi + dm-verity images from source.</text>
+</svg>

@@ -1,6 +1,4 @@
-# Single source of truth for the Beonux GitHub organization profile README
-# and all Dusk & Porcelain SVG panels in assets/.
-# Edit here, then run `make` to regenerate.
+# Source for the public organisation profile. Run make check after editing.
 
 org = "beonux"
 github = "https://github.com/beonux"
@@ -8,115 +6,93 @@ version = "0.0.1"
 
 [hero]
 eyebrow = "Beonux OS · Immutable Linux"
-headline = ["CachyOS speed.", "Immutable certainty."]
-lede = [
-  "Arch & CachyOS-tuned performance in a verified, read-only A/B system.",
-  "Niri Wayland desktop, AppImage-native apps, and post-quantum defaults.",
-]
+headline = ["Room to work.", "Space to move."]
+lede = ["Open another window without shrinking the last one.", "Beonux pairs niri with a read-only Linux core."]
 
 [numbers]
 eyebrow = "Why Beonux"
-headline = "Built for speed, simplicity, and recovery."
-note = "Where rolling distros stay mutable, Beonux pairs CachyOS tuning with an unbreakable A/B core."
-
-[[numbers.stats]]
-value = "v3 · v4"
-label = "CachyOS CPU-tuned kernel & Apple Intel Mac support"
-
-[[numbers.stats]]
-value = "A / B"
-label = "Atomic root updates with instant boot rollback"
-
-[[numbers.stats]]
-value = "PQC"
-label = "SHA-512 dm-verity & X25519MLKEM768 hybrid TLS/SSH"
-
-[[numbers.stats]]
-value = "AppImage"
-label = "Native XDG user data without Flatpak sandboxing overhead"
+headline = "Made for the way you work."
+note = "Choose a build for your processor. Keep your tools and files in your home folder."
+stats = [{value = "v3 · Zen", label = "Two starting points for Intel and AMD"}, {value = "A / B", label = "Boot health checks before approval"}, {value = "SSH", label = "Hybrid post-quantum key exchange"}, {value = "AppImage", label = "Your apps in ~/Applications"}]
 
 [showcase]
 key = "experience"
 eyebrow = "Desktop Tour"
-headline = "A calmer Wayland workspace."
-lede = "Scrollable tiling with Niri meets beonux-shell in Dusk & Porcelain — fast keyboard navigation, unified Control Centre, and zero visual clutter."
-more = "https://github.com/beonux/beonux-shell"
+headline = "Keep your place."
+lede = "Move through a row of windows with niri. Open the launcher, check your controls and switch from Dusk to Porcelain."
+more = "https://github.com/beonux/beonux-shell/tree/feat/v0.0.1"
 more_label = "Explore beonux-shell"
 
 [[pillars]]
 key = "core"
 eyebrow = "Core OS & Installer"
-headline = "Try live. Install cleanly. Never break."
-lede = "Boot a single Live ISO on AMD znver4, x86-64-v3, or Apple Intel hardware. Your /usr tree is read-only, verified on every read, and protected by automatic A/B boot slots."
-more = "https://github.com/beonux/beonux-iso"
-more_label = "Download & Build Live ISO"
+headline = "Try the desktop first."
+lede = "Start with the live USB guide. Explore the desktop or inspect the image before you choose a disk."
+more = "https://github.com/beonux/beonux-iso/tree/feat/v0.0.1"
+more_label = "Explore the live preview"
 repos = [
-  { name = "beonux-iso", lang = "Shell", icon = "bootloader", text = "Bootable Wayland Live ISO with x86-64-v3, znver4 & Intel Mac detection and installer." },
-  { name = "beonux-src", lang = "Shell", icon = "distributor-logo", text = "Immutable EROFS + dm-verity OS image builder with CachyOS kernel and systemd-boot A/B." },
-  { name = "beonux-upgrade", lang = "Shell", icon = "gnome-system-monitor", text = "One-command atomic A/B system and recovery-partition upgrader with health-check rollback." },
-  { name = "beonux-settings", lang = "Shell", icon = "beonux-ctl", text = "Hardened sysctl defaults, zero listening ports, nftables, AppArmor, and PQC crypto policy." },
+  { name = "beonux-iso", lang = "Shell", icon = "bootloader", text = "Build a live session and inspect the guided installer." },
+  { name = "beonux-src", lang = "Shell", icon = "distributor-logo", text = "Choose a CachyOS profile and inspect the protected /usr image." },
+  { name = "beonux-upgrade", lang = "Rust", icon = "gnome-system-monitor", text = "Check the installed version and review the next boot." },
+  { name = "beonux-settings", lang = "Shell", icon = "beonux-ctl", text = "Set first-login preferences and review SSH and firewall rules." },
 ]
 
 [[pillars]]
 key = "desktop"
 eyebrow = "Desktop & Design"
-headline = "Dusk & Porcelain, end to end."
-lede = "Every pixel — from the centered boot splash to the Quickshell top bar, app launcher, and crisp SVG icon theme — is crafted as one cohesive system."
+headline = "One desktop, two finishes."
+lede = "From the centred b at boot to the last window you close, the same shapes and controls follow you through the day."
 more = "https://github.com/beonux/beonux-icons"
 more_label = "Explore Icons & Design"
 repos = [
-  { name = "beonux-shell", lang = "QML", icon = "gnome-settings-theme", text = "Custom Quickshell Wayland desktop: top bar, launcher, Control Centre, notifications, and OSD." },
-  { name = "beonux-icons", lang = "Python", icon = "cs-themes", text = "Unified Dusk & Porcelain SVG icon suite and distributor branding generated from a single source." },
-  { name = "beonux-plymouth", lang = "Shell", icon = "bash", text = "Minimal centered boot splash hiding verbose kernel logs, with Escape-to-TUI diagnostic mode." },
-  { name = ".github", lang = "Python", icon = "gnome-logs", text = "Data-first organization profile and adaptive dark/light SVG generator built from profile.toml." },
+  { name = "beonux-shell", lang = "QML", icon = "gnome-settings-theme", text = "Open apps, switch workspaces and change the light." },
+  { name = "beonux-icons", lang = "Python", icon = "cs-themes", text = "Find the same symbols in Dusk and Porcelain." },
+  { name = "beonux-press", lang = "Markdown", icon = "bash", text = "Check facts, images and review notes before publication." },
+  { name = ".github", lang = "Python", icon = "gnome-logs", text = "Edit this profile and preview both colour schemes." },
 ]
 
 [spotlight]
-eyebrow = "TRY BEONUX LIVE · MINIMUM 3 GB RAM · 8 GB+ USB"
-headline = "Boot from USB in 60 seconds."
-lede = [
-  "Experience the full Niri + beonux-shell Wayland desktop directly from USB without",
-  "modifying a single file on your disk — then install a verified A/B immutable system",
-  "tuned for your exact CPU architecture (x86-64-v3, znver4, or Apple Intel).",
-]
-cta = "Get Beonux Live ISO"
-url = "https://github.com/beonux/beonux-iso"
+eyebrow = "LIVE USB · PREVIEW"
+headline = "Take the desktop for a spin."
+lede = ["Our target is a usable workspace in 60 seconds. Timing depends on your hardware.", "The installer opens in a terminal. Close it to explore the live session.", "Installing erases the selected drive. Test with a disposable disk first."]
+cta = "Read the live USB guide"
+url = "https://github.com/beonux/beonux-iso/tree/feat/v0.0.1"
 
 [[highlights]]
-topic = "APPIMAGE-FIRST APPS"
-title = "Portable AppImage apps with native XDG user data and clean desktop integration."
-meta = "Zero runtime lock-in · Predictable builds"
-url = "https://github.com/beonux/beonux-settings"
+topic = "YOUR APPS"
+title = "Keep AppImages in your home folder. Use Distrobox for Arch tools."
+meta = "AppImage · Podman"
+url = "https://github.com/beonux/beonux-settings/tree/feat/v0.0.1"
 
 [[highlights]]
-topic = "POST-QUANTUM READY"
-title = "SHA-512 dm-verity root integrity paired with X25519MLKEM768 hybrid TLS & SSH."
-meta = "NIST FIPS 203 · Zero listening ports"
-url = "https://github.com/beonux/beonux-src"
+topic = "POST-QUANTUM SSH"
+title = "Prefer ML-KEM-768 with X25519 on compatible SSH connections."
+meta = "Classical fallback available"
+url = "https://github.com/beonux/beonux-src/tree/feat/v0.0.1"
 
 [[highlights]]
-topic = "FAIL-SAFE A/B UPDATES"
-title = "Read-only EROFS /usr with systemd-boot health checks and automatic rollback."
-meta = "systemd-sysupdate · Zero breakage"
-url = "https://github.com/beonux/beonux-upgrade"
+topic = "BOOT HEALTH"
+title = "Check the greeter and failed services before accepting a boot."
+meta = "A/B recovery in testing"
+url = "https://github.com/beonux/beonux-upgrade/tree/feat/v0.0.1"
 
 [finale]
-headline = ["Ready for a faster,", "unbreakable Linux desktop?"]
-lede = "Download the Live ISO, explore the source, and join us in building Beonux."
-cta = "Get started with Beonux"
-url = "https://github.com/beonux/beonux-iso"
+headline = ["Start with", "a closer look."]
+lede = "See the desktop, read the build notes and decide what to test."
+cta = "Explore Beonux"
+url = "https://github.com/beonux/beonux-iso/tree/feat/v0.0.1"
 
 [[links]]
-label = "Download ISO"
-url = "https://github.com/beonux/beonux-iso"
+label = "Live USB guide"
+url = "https://github.com/beonux/beonux-iso/tree/feat/v0.0.1"
 
 [[links]]
 label = "Core OS"
-url = "https://github.com/beonux/beonux-src"
+url = "https://github.com/beonux/beonux-src/tree/feat/v0.0.1"
 
 [[links]]
 label = "beonux-shell"
-url = "https://github.com/beonux/beonux-shell"
+url = "https://github.com/beonux/beonux-shell/tree/feat/v0.0.1"
 
 [[links]]
 label = "beonux-icons"
@@ -124,8 +100,8 @@ url = "https://github.com/beonux/beonux-icons"
 
 [[links]]
 label = "Settings"
-url = "https://github.com/beonux/beonux-settings"
+url = "https://github.com/beonux/beonux-settings/tree/feat/v0.0.1"
 
 [[links]]
 label = "Upgrade"
-url = "https://github.com/beonux/beonux-upgrade"
+url = "https://github.com/beonux/beonux-upgrade/tree/feat/v0.0.1"

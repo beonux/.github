@@ -12,3 +12,15 @@ check: build
 
 preview: build
 	@xdg-open preview.html >/dev/null 2>&1 &
+
+.PHONY: bench
+bench:
+	@bash scripts/bench.sh
+
+.PHONY: coverage
+coverage:
+	@bash scripts/coverage.sh
+
+.PHONY: test
+test: check
+	@python3 -m unittest discover -s tests -v

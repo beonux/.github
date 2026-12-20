@@ -3,21 +3,24 @@
 
 from __future__ import annotations
 
+import base64
 import math
 import tomllib
+from functools import cache
 from html import escape
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape, quoteattr
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+ICONS_DIR = ASSETS / "icons"
 PROFILE_DIR = ROOT / "profile"
 
 W = 1280
 FONT_SANS = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
 FONT_SERIF = 'Georgia, "Newsreader", "Times New Roman", serif'
 
-# Exact geometric 'b' mark from beonux-icons distributor-logo.svg (128x128 viewBox)
+# Exact geometric 'b' mark from beonux-icons distributor-logo.svg (plain 'b', no circle)
 BEONUX_LOGO_PATH = (
     "M-1.25 2.5C-1.25 2.168 -1.118 1.851 -0.884 1.616C-0.649 1.382 -0.332 1.25 0 1.25"
     "C0.332 1.25 0.649 1.382 0.884 1.616C1.118 1.851 1.25 2.168 1.25 2.5L1.25 15"
@@ -83,8 +86,8 @@ BEONUX_LOGO_PATH = (
     "C9.952 20.191 10.116 20.174 10.28 20.15C10.397 20.133 10.515 20.111 10.63 20.083"
     "C10.715 20.062 10.799 20.038 10.881 20.008C10.941 19.986 11 19.96 11.057 19.93"
     "C11.101 19.908 11.143 19.882 11.182 19.854C11.215 19.83 11.246 19.803 11.275 19.775"
-    "C11.303 19.746 11.33 19.715 11.354 19.682C11.382 19.643 11.408 19.601 11.43 19.557"
-    "C11.46 19.5 11.486 19.441 1.508 19.381C11.538 19.299 11.562 19.215 11.583 19.13"
+    "C11.303 19.746 11.33 19.715 11.354 19.682C11.382 19.643 11.408 19.601 1.43 19.557"
+    "C11.46 19.5 11.486 19.441 11.508 19.381C11.538 19.299 11.562 19.215 11.583 19.13"
     "C11.611 19.015 11.633 18.897 11.65 18.78C11.674 18.616 11.691 18.452 11.703 18.287"
     "C11.722 18.037 11.732 17.787 11.738 17.536C11.759 16.691 11.75 15.845 11.75 15Z"
 )
@@ -105,6 +108,8 @@ THEMES = {
         "deep_ink": "#F3F4F8",
         "deep_mute": "#A4A6BE",
         "deep_accent": "#9CA2FF",
+        "wall": "light",
+        "deep_wall": "dark",
     },
     "dark": {
         "mode": "dark",
@@ -121,6 +126,8 @@ THEMES = {
         "deep_ink": "#0D0D18",
         "deep_mute": "#52546A",
         "deep_accent": "#4349C8",
+        "wall": "dark",
+        "deep_wall": "light",
     },
 }
 
@@ -133,8 +140,19 @@ LANGS = {
 }
 
 
+@cache
+def wallpaper_uri(kind: str) -> str:
+    data = (ASSETS / f"wallpaper-{kind}.jpg").read_bytes()
+    return "data:image/jpeg;base64," + base64.b64encode(data).decode("ascii")
+
+
+@cache
+def icon_uri(name: str) -> str:
+    data = (ICONS_DIR / f"{name}.svg").read_bytes()
+    return "data:image/svg+xml;base64," + base64.b64encode(data).decode("ascii")
+
+
 def wrap_text(text: str, size: float, max_width: float, bold: bool = False) -> list[str]:
-    """Conservative pixel-width greedy word wrapper without external font deps."""
     factor = 0.56 if bold else 0.52
     lines: list[str] = []
     cur = ""
@@ -200,6 +218,16 @@ def _panel(doc: Doc, fill: str, radius: int = 32) -> None:
     doc.add(f'<rect width="{doc.width}" height="{doc.height}" rx="{radius}" fill="{fill}"/>')
 
 
+def _wallpaper_bg(doc: Doc, wall_kind: str, opacity: float, radius: int = 32) -> None:
+    doc.defs.append(
+        f'<clipPath id="clip-panel"><rect width="{doc.width}" height="{doc.height}" rx="{radius}"/></clipPath>'
+    )
+    doc.add(
+        f'<image href="{wallpaper_uri(wall_kind)}" width="{doc.width}" height="{doc.height}" '
+        f'preserveAspectRatio="xMidYMid slice" opacity="{opacity}" clip-path="url(#clip-panel)"/>'
+    )
+
+
 def _glow(doc: Doc, gid: str, color: str, cx: float, cy: float, r: float, alpha: float, radius: int = 32) -> None:
     doc.defs.append(
         f'<radialGradient id="{gid}" cx="{cx}" cy="{cy}" r="{r}" gradientUnits="userSpaceOnUse">'
@@ -210,7 +238,6 @@ def _glow(doc: Doc, gid: str, color: str, cx: float, cy: float, r: float, alpha:
 
 
 def _lattice(doc: Doc, t: dict, cx: float, cy: float) -> None:
-    """Skewed point lattice fading toward the left typography, echoing cryptographic dm-verity."""
     doc.defs.append(
         '<linearGradient id="fade" x1="0" x2="1">'
         '<stop offset=".48" stop-color="#fff" stop-opacity="0"/>'
@@ -224,37 +251,15 @@ def _lattice(doc: Doc, t: dict, cx: float, cy: float) -> None:
             d = math.hypot(x - cx, y - cy)
             if 20 < x < W - 20 and 20 < y < doc.height - 20 and d < 460:
                 k = 1 - d / 460
-                dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{1.2 + 2.6 * k:.2f}" opacity="{0.14 + 0.80 * k:.2f}"/>')
+                dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{1.2 + 2.6 * k:.2f}" opacity="{0.14 + 0.78 * k:.2f}"/>')
     doc.add(f'<g mask="url(#m)" fill="{t["accent"]}">{"".join(dots)}</g>')
 
 
-def _beonux_emblem(doc: Doc, t: dict, cx: float, cy: float) -> None:
-    """Hero centerpiece: concentric A/B verification rings + Beonux geometric 'b' mark."""
-    a = t["accent"]
-    # Concentric verity & A/B rings
-    for r, sw, op, dash in (
-        (184, 1.4, 0.28, "6 8"),
-        (146, 1.6, 0.42, ""),
-        (110, 2.0, 0.65, ""),
-    ):
-        da = f' stroke-dasharray="{dash}"' if dash else ""
-        doc.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{a}" stroke-width="{sw}" opacity="{op}"{da}/>')
-
-    # A/B slot nodes on the outer ring
-    for angle_deg, label in ((-45, "SLOT A"), (135, "SLOT B")):
-        rad = math.radians(angle_deg)
-        nx = cx + 184 * math.cos(rad)
-        ny = cy + 184 * math.sin(rad)
-        doc.add(f'<circle cx="{nx:.1f}" cy="{ny:.1f}" r="5.5" fill="{a}"/>')
-        doc.add(f'<circle cx="{nx:.1f}" cy="{ny:.1f}" r="2.2" fill="{t["panel"]}"/>')
-
-    # Center medallion with exact Beonux 'b' mark
-    doc.add(f'<circle cx="{cx}" cy="{cy}" r="84" fill="{t["panel"]}" stroke="{a}" stroke-width="2.2"/>')
-    # Scale the 128x128 logo path: inner path spans x:[-1.25..14.25] (w=15.5, mid=6.5), y:[1.25..22.75] (h=21.5, mid=12.0)
-    scale = 4.6
+def _plain_logo(doc: Doc, fill: str, cx: float, cy: float, scale: float) -> None:
+    """Draw the plain Beonux 'b' mark without any enclosing circle."""
     tx = cx - 6.5 * scale
     ty = cy - 12.0 * scale
-    doc.add(f'<g transform="translate({tx:.2f} {ty:.2f}) scale({scale})"><path fill="{t["ink"]}" d="{BEONUX_LOGO_PATH}"/></g>')
+    doc.add(f'<g transform="translate({tx:.2f} {ty:.2f}) scale({scale})"><path fill="{fill}" d="{BEONUX_LOGO_PATH}"/></g>')
 
 
 def draw_hero(t: dict, cfg: dict) -> Doc:
@@ -262,14 +267,16 @@ def draw_hero(t: dict, cfg: dict) -> Doc:
     title = f"{h['eyebrow']}. {' '.join(h['headline'])} {' '.join(h['lede'])}"
     doc = Doc(W, 600, title)
     _panel(doc, t["panel"])
-    _glow(doc, "g", t["glow"], 1060, 300, 520, 0.30 if t["mode"] == "dark" else 0.22)
+    _wallpaper_bg(doc, t["wall"], 0.34 if t["mode"] == "dark" else 0.24)
+    _glow(doc, "g", t["glow"], 1060, 300, 520, 0.32 if t["mode"] == "dark" else 0.20)
     _glow(doc, "g2", t["glow2"], 140, 600, 640, 0.14 if t["mode"] == "dark" else 0.10)
-    _lattice(doc, t, 1038, 300)
-    _beonux_emblem(doc, t, 1038, 300)
+    _lattice(doc, t, 1072, 300)
+    # Plain Beonux 'b' mark on the right (no circle)
+    _plain_logo(doc, t["ink"], 1072, 300, 9.0)
 
     doc.text(88, 168, h["eyebrow"], 18, t["accent"], weight=600, tracking=0.14, upper=True)
     for n, line in enumerate(h["headline"]):
-        doc.text(84, 268 + n * 88, line, 80, t["ink"], weight=700, tracking=-0.032)
+        doc.text(84, 268 + n * 86, line, 74, t["ink"], weight=700, tracking=-0.032)
     for n, line in enumerate(h["lede"]):
         doc.text(88, 450 + n * 38, line, 25, t["mute"], weight=400, tracking=-0.01)
     return doc
@@ -316,13 +323,14 @@ def draw_card(t: dict, repo: dict, version: str) -> Doc:
     lines = wrap_text(repo["text"], 21, 540)[:2]
     doc = Doc(630, 230, f"{repo['name']}: {repo['text']} ({repo['lang']})")
     _panel(doc, t["tile"], radius=26)
-    doc.text(44, 76, repo["name"], 30, t["ink"], weight=600, tracking=-0.02)
+    doc.add(f'<image href="{icon_uri(repo["icon"])}" x="42" y="42" width="38" height="38"/>')
+    doc.text(92, 71, repo["name"], 30, t["ink"], weight=600, tracking=-0.02)
     doc.add(
         f'<path d="M572 52L590 52L590 70M590 52L568 74" '
         f'stroke="{t["accent"]}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
     )
     for n, line in enumerate(lines):
-        doc.text(44, 120 + n * 30, line, 21, t["mute"], weight=400)
+        doc.text(44, 122 + n * 30, line, 21, t["mute"], weight=400)
     doc.add(f'<circle cx="52" cy="189" r="7" fill="{LANGS.get(repo["lang"], t["accent"])}"/>')
     doc.text(68, 195, repo["lang"], 17, t["ink"], weight=500)
     doc.text(586, 195, f"v{version}", 17, t["mute"], weight=400, anchor="end")
@@ -334,17 +342,11 @@ def draw_spotlight(t: dict, sp: dict) -> Doc:
     height = 316 + len(head) * 66 + len(sp["lede"]) * 32
     doc = Doc(W, height, f"{sp['eyebrow']}. {sp['headline']} {' '.join(sp['lede'])} {sp['cta']}.")
     _panel(doc, t["deep"])
-    _glow(doc, "sp", t["glow"], 1090, 230, 420, 0.42)
-    for n, r in enumerate((60, 110, 160, 210)):
-        doc.add(
-            f'<circle cx="1060" cy="235" r="{r}" fill="none" stroke="{t["deep_accent"]}" '
-            f'stroke-width="1.5" opacity="{0.9 - n * 0.2:.1f}"/>'
-        )
-    scale = 2.4
-    doc.add(
-        f'<g transform="translate({1060 - 6.5 * scale:.2f} {235 - 12.0 * scale:.2f}) scale({scale})">'
-        f'<path fill="{t["deep_ink"]}" d="{BEONUX_LOGO_PATH}"/></g>'
-    )
+    _wallpaper_bg(doc, t["deep_wall"], 0.28 if t["mode"] == "light" else 0.22)
+    _glow(doc, "sp", t["glow"], 1090, 230, 420, 0.36)
+    # Plain Beonux 'b' mark (no circle)
+    _plain_logo(doc, t["deep_ink"], 1070, 235, 7.6)
+
     doc.text(88, 108, sp["eyebrow"], 16, t["deep_accent"], weight=600, tracking=0.14, upper=True)
     for n, line in enumerate(head):
         doc.text(86, 180 + n * 66, line, 60, t["deep_ink"], weight=500, serif=True, tracking=-0.015)
@@ -369,6 +371,7 @@ def draw_highlight(t: dict, item: dict) -> Doc:
 def draw_finale(t: dict, fin: dict) -> Doc:
     doc = Doc(W, 380, f"{' '.join(fin['headline'])} {fin['lede']} {fin['cta']}.")
     _panel(doc, t["panel"])
+    _wallpaper_bg(doc, t["wall"], 0.24 if t["mode"] == "dark" else 0.16)
     _glow(doc, "f", t["glow"], W / 2, 380, 560, 0.24)
     for n, line in enumerate(fin["headline"]):
         doc.text(W / 2, 132 + n * 72, line, 64, t["ink"], weight=700, anchor="middle", tracking=-0.03)
@@ -389,17 +392,31 @@ def picture(dark_src: str, light_src: str, alt: str, width: str = "100%") -> str
 def build_readme(cfg: dict, alts: dict[str, str]) -> str:
     gh = cfg["github"]
     nav = " &nbsp;·&nbsp; ".join(f'<a href="{l["url"]}">{escape(l["label"])}</a>' for l in cfg["links"])
+    sh = cfg["showcase"]
     lines = [
         "<!-- Generated by tools/build.py from profile.toml. Edit those, not this file. -->",
         "",
-        f'<a href="{gh}/beonux-src">{picture("assets/hero-dark.svg", "assets/hero-light.svg", alts["hero"])}</a>',
+        f'<a href="{gh}/beonux-iso">{picture("assets/hero-dark.svg", "assets/hero-light.svg", alts["hero"])}</a>',
         "",
         f'<p align="center">{nav}</p>',
         "",
         picture("assets/numbers-dark.svg", "assets/numbers-light.svg", alts["numbers"]),
         "",
+        picture(f"assets/section-{sh['key']}-dark.svg", f"assets/section-{sh['key']}-light.svg", alts[f"section-{sh['key']}"]),
+        "",
+        f'<a href="{gh}/beonux-shell"><img src="assets/beonux-demo.gif" width="100%" alt="Beonux OS live desktop tour: centered Plymouth b boot splash, greeter, Dusk Wayland desktop, app launcher, Control Centre, Workspace Overview, Kitty terminal, and Yazi file manager."></a>',
+        "",
+        "<p>",
+        '<a href="https://github.com/beonux/beonux-shell"><img src="assets/screen-desktop.jpg" width="32.6%" alt="Beonux OS Dusk Wayland desktop with Niri scrollable tiling and beonux-shell top bar"></a>',
+        '<a href="https://github.com/beonux/beonux-shell"><img src="assets/screen-control-centre.jpg" width="32.6%" alt="Beonux Shell Control Centre with quick audio, network, and Dusk/Porcelain theme controls"></a>',
+        '<a href="https://github.com/beonux/beonux-shell"><img src="assets/screen-overview.jpg" width="32.6%" alt="Beonux OS Niri workspace overview across multiple open windows"></a>',
+        "</p>",
+        "",
+        f'<p align="right"><a href="{sh["more"]}">{escape(sh["more_label"])} ›</a></p>',
+        "",
     ]
-    for idx, pillar in enumerate(cfg["pillars"], start=1):
+
+    for pillar in cfg["pillars"]:
         sec_key = f"section-{pillar['key']}"
         lines.append(picture(f"assets/{sec_key}-dark.svg", f"assets/{sec_key}-light.svg", alts[sec_key]))
         lines.append("")
@@ -430,16 +447,16 @@ def build_readme(cfg: dict, alts: dict[str, str]) -> str:
     lines.append(
         '<p align="center"><sub>'
         'Built from <a href="profile.toml">profile.toml</a> in Beonux Dusk &amp; Porcelain. '
-        'Immutable Arch/CachyOS · EROFS + dm-verity · Niri + beonux-shell.'
+        'Immutable Arch &amp; CachyOS Linux · EROFS + dm-verity · Niri + beonux-shell.'
         '</sub></p>'
     )
     return "\n".join(lines) + "\n"
 
 
 def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
-    """Interactive GitHub-accurate local preview with System / Light / Dark / Side-by-Side switcher."""
     gh = cfg["github"]
     nav = " &nbsp;·&nbsp; ".join(f'<a href="{l["url"]}">{escape(l["label"])}</a>' for l in cfg["links"])
+    sh = cfg["showcase"]
 
     def pic(name: str, width: str = "100%") -> str:
         alt = escape(alts[name], quote=True)
@@ -453,9 +470,17 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
         )
 
     blocks = [
-        f'<a href="{gh}/beonux-src">{pic("hero")}</a>',
+        f'<a href="{gh}/beonux-iso">{pic("hero")}</a>',
         f'<p class="nav">{nav}</p>',
         pic("numbers"),
+        pic(f"section-{sh['key']}"),
+        f'<a class="media-frame" href="{gh}/beonux-shell"><img src="assets/beonux-demo.gif" alt="Beonux OS live desktop tour"></a>',
+        '<div class="grid-3">'
+        f'<a class="media-frame" href="{gh}/beonux-shell"><img src="assets/screen-desktop.jpg" alt="Beonux Dusk Desktop"></a>'
+        f'<a class="media-frame" href="{gh}/beonux-shell"><img src="assets/screen-control-centre.jpg" alt="Beonux Control Centre"></a>'
+        f'<a class="media-frame" href="{gh}/beonux-shell"><img src="assets/screen-overview.jpg" alt="Beonux Workspace Overview"></a>'
+        '</div>',
+        f'<p class="more"><a href="{sh["more"]}">{escape(sh["more_label"])} ›</a></p>',
     ]
     for pillar in cfg["pillars"]:
         sec_key = f"section-{pillar['key']}"
@@ -477,7 +502,7 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
     blocks.append(f'<a href="{cfg["finale"]["url"]}">{pic("finale")}</a>')
     blocks.append(
         '<p class="foot">Built from <code>profile.toml</code> in Beonux Dusk &amp; Porcelain. '
-        'Immutable Arch/CachyOS · EROFS + dm-verity · Niri + beonux-shell.</p>'
+        'Immutable Arch &amp; CachyOS Linux · EROFS + dm-verity · Niri + beonux-shell.</p>'
     )
 
     return f"""<!DOCTYPE html>
@@ -487,13 +512,14 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beonux · GitHub Organization Profile Preview</title>
 <style>
-  :root{{--bg:#ffffff;--fg:#0D0D18;--mute:#52546A;--rule:#D6D8E4;--chip:#F3F4F8;--accent:#4349C8;--sel:#0D0D18;--selfg:#F3F4F8}}
-  @media (prefers-color-scheme: dark){{:root{{--bg:#0D1117;--fg:#F3F4F8;--mute:#A4A6BE;--rule:#2A2B40;--chip:#161626;--accent:#9CA2FF;--sel:#F3F4F8;--selfg:#0D0D18}}}}
-  body.force-light{{--bg:#ffffff;--fg:#0D0D18;--mute:#52546A;--rule:#D6D8E4;--chip:#F3F4F8;--accent:#4349C8;--sel:#0D0D18;--selfg:#F3F4F8}}
-  body.force-dark{{--bg:#0D1117;--fg:#F3F4F8;--mute:#A4A6BE;--rule:#2A2B40;--chip:#161626;--accent:#9CA2FF;--sel:#F3F4F8;--selfg:#0D0D18}}
+  :root{{--bg:#ffffff;--fg:#0D0D18;--mute:#52546A;--rule:#D6D8E4;--chip:#F3F4F8;--accent:#4349C8;--sel:#0D0D18;--selfg:#F3F4F8;--wall:url('assets/wallpaper-light.jpg')}}
+  @media (prefers-color-scheme: dark){{:root{{--bg:#0D1117;--fg:#F3F4F8;--mute:#A4A6BE;--rule:#2A2B40;--chip:#161626;--accent:#9CA2FF;--sel:#F3F4F8;--selfg:#0D0D18;--wall:url('assets/wallpaper-dark.jpg')}}}}
+  body.force-light{{--bg:#ffffff;--fg:#0D0D18;--mute:#52546A;--rule:#D6D8E4;--chip:#F3F4F8;--accent:#4349C8;--sel:#0D0D18;--selfg:#F3F4F8;--wall:url('assets/wallpaper-light.jpg')}}
+  body.force-dark{{--bg:#0D1117;--fg:#F3F4F8;--mute:#A4A6BE;--rule:#2A2B40;--chip:#161626;--accent:#9CA2FF;--sel:#F3F4F8;--selfg:#0D0D18;--wall:url('assets/wallpaper-dark.jpg')}}
   *{{box-sizing:border-box}}
-  body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 {FONT_SANS};transition:background .2s}}
-  .bar{{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}}
+  body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 {FONT_SANS};transition:background .2s;position:relative}}
+  body::before{{content:"";position:fixed;inset:0;background-image:var(--wall);background-size:cover;background-position:center;opacity:.12;pointer-events:none;z-index:-1}}
+  .bar{{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}}
   .bar-in{{max-width:1012px;margin:0 auto;padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}}
   .bar-title{{font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px}}
   .bar-title img{{width:24px;height:24px;border-radius:6px}}
@@ -509,6 +535,8 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
   body.mode-system .pic .sys{{display:block}}
   body.mode-light .pic .only-light{{display:block}}
   body.mode-dark .pic .only-dark{{display:block}}
+  .media-frame{{display:block;overflow:hidden;border-radius:16px;border:1px solid var(--rule)}}
+  .media-frame img{{width:100%;height:auto;display:block}}
   .nav{{text-align:center;margin:2px 0 6px;font-size:14px}}
   .grid-2{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
   .grid-3{{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}}
@@ -548,13 +576,15 @@ def main() -> int:
     ASSETS.mkdir(parents=True, exist_ok=True)
     PROFILE_DIR.mkdir(parents=True, exist_ok=True)
 
+    sh = cfg["showcase"]
     panels = {
         "hero": lambda t: draw_hero(t, cfg),
         "numbers": lambda t: draw_numbers(t, cfg),
+        f"section-{sh['key']}": lambda t: draw_section(t, sh, 1),
         "spotlight": lambda t: draw_spotlight(t, cfg["spotlight"]),
         "finale": lambda t: draw_finale(t, cfg["finale"]),
     }
-    for idx, pillar in enumerate(cfg["pillars"], start=1):
+    for idx, pillar in enumerate(cfg["pillars"], start=2):
         panels[f"section-{pillar['key']}"] = lambda t, p=pillar, i=idx: draw_section(t, p, i)
         for repo in pillar["repos"]:
             panels[f"card-{repo['name']}"] = lambda t, r=repo, v=cfg["version"]: draw_card(t, r, v)
@@ -571,7 +601,6 @@ def main() -> int:
             written.add(path)
         alts[name] = doc.title
 
-    # Remove any orphan SVGs from previous builds (preserve PNG avatar)
     for orphan in set(ASSETS.glob("*.svg")) - written:
         orphan.unlink()
 

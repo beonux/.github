@@ -7,104 +7,112 @@ github = "https://github.com/beonux"
 version = "0.0.1"
 
 [hero]
-eyebrow = "Beonux OS · v0.0.1"
-headline = ["Immutable Linux,", "built for certainty."]
+eyebrow = "Beonux OS · Immutable Arch & CachyOS Desktop"
+headline = ["Fast by default.", "Unbreakable by design."]
 lede = [
-  "Arch & CachyOS base with a hermetic EROFS + dm-verity /usr.",
-  "Niri Wayland compositor, beonux-shell, and automatic A/B rollback.",
+  "CPU-optimized Linux with Niri scrollable tiling, a calm Wayland shell,",
+  "and automatic A/B rollback. Built for modern PCs and Apple Intel Macs.",
 ]
 
 [numbers]
-eyebrow = "Architecture"
-headline = "Verified from firmware to desktop."
-note = "Zero-trust defaults across x86-64-v3, AMD znver4, and Apple Intel hardware."
-
-[[numbers.stats]]
-value = "0"
-label = "Listening network ports open by default"
-
-[[numbers.stats]]
-value = "A / B"
-label = "Atomic root partitions with automatic boot rollback"
-
-[[numbers.stats]]
-value = "SHA-256"
-label = "Cryptographic dm-verity integrity on EROFS /usr"
+eyebrow = "Why switch to Beonux"
+headline = "Desktop speed without the maintenance."
+note = "Arch & CachyOS performance, verified EROFS root, and zero-bloat privacy out of the box."
 
 [[numbers.stats]]
 value = "v3 · v4"
-label = "CachyOS znver4, x86-64-v3 & Apple Intel Mac support"
+label = "CachyOS CPU-tuned packages & Apple Intel Mac support"
+
+[[numbers.stats]]
+value = "A / B"
+label = "Atomic OS updates with instant self-healing rollback"
+
+[[numbers.stats]]
+value = "0"
+label = "Open listening ports, zero telemetry, firewall on"
+
+[[numbers.stats]]
+value = "60s"
+label = "Boot live from USB without touching your drive"
+
+[showcase]
+key = "experience"
+eyebrow = "Desktop Tour"
+headline = "A calmer Wayland workspace."
+lede = "Scrollable tiling with Niri meets beonux-shell in Dusk & Porcelain — fast keyboard navigation, unified Control Centre, and zero visual clutter."
+more = "https://github.com/beonux/beonux-shell"
+more_label = "Explore beonux-shell"
 
 [[pillars]]
 key = "core"
-eyebrow = "Core OS"
-headline = "Hermetic, atomic, self-healing."
-lede = "Immutable Arch-based Linux with dm-verity root verification, systemd-boot A/B slots, and zero unprivileged network listeners."
-more = "https://github.com/beonux/beonux-src"
-more_label = "Explore Core OS"
+eyebrow = "Core OS & Installer"
+headline = "Try live. Install cleanly. Never break."
+lede = "Download a single Live ISO for AMD znver4, x86-64-v3, or Apple Intel hardware. Your /usr tree is read-only, SHA-256 verified, and protected by automatic A/B boot slots."
+more = "https://github.com/beonux/beonux-iso"
+more_label = "Download & Build Live ISO"
 repos = [
-  { name = "beonux-src", lang = "Shell", text = "Immutable EROFS + dm-verity OS image builder with CachyOS kernel and systemd-sysupdate A/B partitions." },
-  { name = "beonux-iso", lang = "Shell", text = "Bootable Wayland Live ISO with CPU-tier detection (x86-64-v3, znver4, Intel Mac) and online installer." },
-  { name = "beonux-settings", lang = "Shell", text = "Opinionated system defaults, sysctl hardening, firewall rules, zram, and hardware quirk profiles." },
-  { name = "beonux-upgrade", lang = "Shell", text = "Atomic A/B OS and recovery-partition upgrader with health-check gating and automatic rollback." },
+  { name = "beonux-iso", lang = "Shell", icon = "bootloader", text = "Bootable Wayland Live ISO with x86-64-v3, znver4 & Intel Mac detection and installer." },
+  { name = "beonux-src", lang = "Shell", icon = "distributor-logo", text = "Immutable EROFS + dm-verity OS image builder powered by the CachyOS kernel and systemd-boot." },
+  { name = "beonux-upgrade", lang = "Shell", icon = "gnome-system-monitor", text = "One-command atomic A/B system and recovery-partition upgrader with health-check rollback." },
+  { name = "beonux-settings", lang = "Shell", icon = "beonux-ctl", text = "Hardened sysctl defaults, nftables firewall, zram, AppArmor, and Apple Mac hardware quirks." },
 ]
 
 [[pillars]]
 key = "desktop"
-eyebrow = "Wayland Desktop"
-headline = "Dusk & Porcelain, natively."
-lede = "A scrollable-tiling Niri Wayland session paired with beonux-shell on Quickshell and unified Dusk & Porcelain iconography."
-more = "https://github.com/beonux/beonux-shell"
-more_label = "Explore Wayland Desktop"
+eyebrow = "Desktop & Design"
+headline = "Dusk & Porcelain, end to end."
+lede = "Every pixel — from the centered boot splash to the Quickshell top bar, app launcher, and crisp SVG icon theme — is crafted as one cohesive system."
+more = "https://github.com/beonux/beonux-icons"
+more_label = "Explore Icons & Design"
 repos = [
-  { name = "beonux-shell", lang = "QML", text = "Custom Quickshell Wayland desktop shell: top bar, launcher, control centre, notifications, and OSD." },
-  { name = "beonux-icons", lang = "Python", text = "Unified Dusk & Porcelain SVG icon theme and brand assets generated from a single vector specification." },
-  { name = "beonux-plymouth", lang = "Shell", text = "Centered Apple-style geometric boot splash hiding verbose boot logs with Escape-to-TUI fallback." },
-  { name = ".github", lang = "Python", text = "Data-first organization profile and adaptive dark/light SVG generator built from profile.toml." },
+  { name = "beonux-shell", lang = "QML", icon = "gnome-settings-theme", text = "Custom Quickshell Wayland desktop: top bar, launcher, Control Centre, notifications, and OSD." },
+  { name = "beonux-icons", lang = "Python", icon = "cs-themes", text = "Unified Dusk & Porcelain SVG icon suite and distributor branding generated from a single source." },
+  { name = "beonux-plymouth", lang = "Shell", icon = "bash", text = "Minimal centered boot splash hiding verbose kernel logs, with Escape-to-TUI diagnostic mode." },
+  { name = ".github", lang = "Python", icon = "gnome-logs", text = "Data-first organization profile and adaptive dark/light SVG generator built from profile.toml." },
 ]
 
 [spotlight]
-eyebrow = "BEONUX LIVE ISO · x86-64-v3 · znver4 · INTEL MAC"
-headline = "Boot anywhere. Install cleanly."
+eyebrow = "TRY BEONUX LIVE · MINIMUM 3 GB RAM · 8 GB+ USB"
+headline = "Boot from USB in 60 seconds."
 lede = [
-  "Run the full Niri + beonux-shell Wayland desktop directly from USB without touching",
-  "your internal drive, or deploy a verified A/B immutable installation with automatic",
-  "CPU-tier selection across modern AMD/Intel desktops and Apple Intel Macs.",
+  "Experience the full Niri + beonux-shell Wayland desktop directly from USB without",
+  "modifying a single file on your disk — then install a verified A/B immutable system",
+  "tuned for your exact CPU architecture (x86-64-v3, znver4, or Apple Intel).",
 ]
-cta = "Explore beonux-iso"
+cta = "Get Beonux Live ISO"
 url = "https://github.com/beonux/beonux-iso"
 
 [[highlights]]
-topic = "IMMUTABLE CORE"
-title = "Hermetic /usr verified on every read via EROFS and dm-verity."
-meta = "systemd-boot · A/B rollback"
+topic = "CACHYOS PERFORMANCE"
+title = "BORE scheduler, x86-64-v3 & znver4 builds, and zram tuned for responsiveness."
+meta = "Low latency · Desktop ready"
 url = "https://github.com/beonux/beonux-src"
 
 [[highlights]]
-topic = "WAYLAND DESKTOP"
-title = "Scrollable tiling with Niri and a native Quickshell interface."
-meta = "Dusk & Porcelain · 60+ FPS"
-url = "https://github.com/beonux/beonux-shell"
+topic = "FAIL-SAFE UPDATES"
+title = "Hermetic EROFS /usr with dm-verity and automatic A/B recovery on boot."
+meta = "systemd-boot · Zero breakage"
+url = "https://github.com/beonux/beonux-upgrade"
 
 [[highlights]]
-topic = "HARDENED DEFAULTS"
-title = "Zero listening ports, nftables firewall, and AppArmor enabled."
-meta = "Zero telemetry · Open source"
+topic = "ZERO-BLOAT PRIVACY"
+title = "Zero open listening ports, nftables firewall, AppArmor, and zero telemetry."
+meta = "Auditable · 100% open source"
 url = "https://github.com/beonux/beonux-settings"
 
 [finale]
-headline = ["An immutable Linux desktop", "built for speed and certainty."]
-lede = "Arch & CachyOS performance, dm-verity integrity, and a calm Wayland workspace."
-cta = "Get started with beonux-src"
-url = "https://github.com/beonux/beonux-src"
-
-[[links]]
-label = "beonux-src"
-url = "https://github.com/beonux/beonux-src"
-
-[[links]]
-label = "beonux-iso"
+headline = ["Ready for a faster,", "calmer Linux desktop?"]
+lede = "Download the Live ISO, explore the source, and join us in building Beonux."
+cta = "Get started with Beonux"
 url = "https://github.com/beonux/beonux-iso"
+
+[[links]]
+label = "Download ISO"
+url = "https://github.com/beonux/beonux-iso"
+
+[[links]]
+label = "Core OS"
+url = "https://github.com/beonux/beonux-src"
 
 [[links]]
 label = "beonux-shell"
@@ -115,9 +123,9 @@ label = "beonux-icons"
 url = "https://github.com/beonux/beonux-icons"
 
 [[links]]
-label = "beonux-settings"
+label = "Settings"
 url = "https://github.com/beonux/beonux-settings"
 
 [[links]]
-label = "beonux-upgrade"
+label = "Upgrade"
 url = "https://github.com/beonux/beonux-upgrade"

@@ -267,9 +267,8 @@ def draw_hero(t: dict, cfg: dict) -> Doc:
     title = f"{h['eyebrow']}. {' '.join(h['headline'])} {' '.join(h['lede'])}"
     doc = Doc(W, 600, title)
     _panel(doc, t["panel"])
-    _wallpaper_bg(doc, t["wall"], 0.34 if t["mode"] == "dark" else 0.24)
-    _glow(doc, "g", t["glow"], 1060, 300, 520, 0.32 if t["mode"] == "dark" else 0.20)
-    _glow(doc, "g2", t["glow2"], 140, 600, 640, 0.14 if t["mode"] == "dark" else 0.10)
+    _glow(doc, "g", t["glow"], 1060, 300, 520, 0.28 if t["mode"] == "dark" else 0.18)
+    _glow(doc, "g2", t["glow2"], 140, 600, 640, 0.12 if t["mode"] == "dark" else 0.08)
     _lattice(doc, t, 1072, 300)
     # Plain Beonux 'b' mark on the right (no circle)
     _plain_logo(doc, t["ink"], 1072, 300, 9.0)
@@ -371,8 +370,7 @@ def draw_highlight(t: dict, item: dict) -> Doc:
 def draw_finale(t: dict, fin: dict) -> Doc:
     doc = Doc(W, 380, f"{' '.join(fin['headline'])} {fin['lede']} {fin['cta']}.")
     _panel(doc, t["panel"])
-    _wallpaper_bg(doc, t["wall"], 0.24 if t["mode"] == "dark" else 0.16)
-    _glow(doc, "f", t["glow"], W / 2, 380, 560, 0.24)
+    _glow(doc, "f", t["glow"], W / 2, 380, 560, 0.22)
     for n, line in enumerate(fin["headline"]):
         doc.text(W / 2, 132 + n * 72, line, 64, t["ink"], weight=700, anchor="middle", tracking=-0.03)
     doc.text(W / 2, 270, fin["lede"], 22, t["mute"], weight=400, anchor="middle")
@@ -517,9 +515,8 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
   body.force-light{{--bg:#ffffff;--fg:#0D0D18;--mute:#52546A;--rule:#D6D8E4;--chip:#F3F4F8;--accent:#4349C8;--sel:#0D0D18;--selfg:#F3F4F8;--wall:url('assets/wallpaper-light.jpg')}}
   body.force-dark{{--bg:#0D1117;--fg:#F3F4F8;--mute:#A4A6BE;--rule:#2A2B40;--chip:#161626;--accent:#9CA2FF;--sel:#F3F4F8;--selfg:#0D0D18;--wall:url('assets/wallpaper-dark.jpg')}}
   *{{box-sizing:border-box}}
-  body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 {FONT_SANS};transition:background .2s;position:relative}}
-  body::before{{content:"";position:fixed;inset:0;background-image:var(--wall);background-size:cover;background-position:center;opacity:.12;pointer-events:none;z-index:-1}}
-  .bar{{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}}
+  body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 {FONT_SANS};transition:background .2s}}
+  .bar{{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}}
   .bar-in{{max-width:1012px;margin:0 auto;padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}}
   .bar-title{{font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px}}
   .bar-title img{{width:24px;height:24px;border-radius:6px}}

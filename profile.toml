@@ -7,33 +7,33 @@ github = "https://github.com/beonux"
 version = "0.0.1"
 
 [hero]
-eyebrow = "Beonux OS · Immutable Arch & CachyOS Desktop"
-headline = ["Fast by default.", "Unbreakable by design."]
+eyebrow = "Beonux OS · Immutable Linux"
+headline = ["CachyOS speed.", "Immutable certainty."]
 lede = [
-  "CPU-optimized Linux with Niri scrollable tiling, a calm Wayland shell,",
-  "and automatic A/B rollback. Built for modern PCs and Apple Intel Macs.",
+  "Arch & CachyOS-tuned performance in a verified, read-only A/B system.",
+  "Niri Wayland desktop, AppImage-native apps, and post-quantum defaults.",
 ]
 
 [numbers]
-eyebrow = "Why switch to Beonux"
-headline = "Desktop speed without the maintenance."
-note = "Arch & CachyOS performance, verified EROFS root, and zero-bloat privacy out of the box."
+eyebrow = "Why Beonux"
+headline = "Built for speed, simplicity, and recovery."
+note = "Where rolling distros stay mutable, Beonux pairs CachyOS tuning with an unbreakable A/B core."
 
 [[numbers.stats]]
 value = "v3 · v4"
-label = "CachyOS CPU-tuned packages & Apple Intel Mac support"
+label = "CachyOS CPU-tuned kernel & Apple Intel Mac support"
 
 [[numbers.stats]]
 value = "A / B"
-label = "Atomic OS updates with instant self-healing rollback"
+label = "Atomic root updates with instant boot rollback"
 
 [[numbers.stats]]
-value = "0"
-label = "Open listening ports, zero telemetry, firewall on"
+value = "PQC"
+label = "SHA-512 dm-verity & X25519MLKEM768 hybrid TLS/SSH"
 
 [[numbers.stats]]
-value = "60s"
-label = "Boot live from USB without touching your drive"
+value = "AppImage"
+label = "Native XDG user data without Flatpak sandboxing overhead"
 
 [showcase]
 key = "experience"
@@ -47,14 +47,14 @@ more_label = "Explore beonux-shell"
 key = "core"
 eyebrow = "Core OS & Installer"
 headline = "Try live. Install cleanly. Never break."
-lede = "Download a single Live ISO for AMD znver4, x86-64-v3, or Apple Intel hardware. Your /usr tree is read-only, SHA-256 verified, and protected by automatic A/B boot slots."
+lede = "Boot a single Live ISO on AMD znver4, x86-64-v3, or Apple Intel hardware. Your /usr tree is read-only, verified on every read, and protected by automatic A/B boot slots."
 more = "https://github.com/beonux/beonux-iso"
 more_label = "Download & Build Live ISO"
 repos = [
   { name = "beonux-iso", lang = "Shell", icon = "bootloader", text = "Bootable Wayland Live ISO with x86-64-v3, znver4 & Intel Mac detection and installer." },
-  { name = "beonux-src", lang = "Shell", icon = "distributor-logo", text = "Immutable EROFS + dm-verity OS image builder powered by the CachyOS kernel and systemd-boot." },
+  { name = "beonux-src", lang = "Shell", icon = "distributor-logo", text = "Immutable EROFS + dm-verity OS image builder with CachyOS kernel and systemd-boot A/B." },
   { name = "beonux-upgrade", lang = "Shell", icon = "gnome-system-monitor", text = "One-command atomic A/B system and recovery-partition upgrader with health-check rollback." },
-  { name = "beonux-settings", lang = "Shell", icon = "beonux-ctl", text = "Hardened sysctl defaults, nftables firewall, zram, AppArmor, and Apple Mac hardware quirks." },
+  { name = "beonux-settings", lang = "Shell", icon = "beonux-ctl", text = "Hardened sysctl defaults, zero listening ports, nftables, AppArmor, and PQC crypto policy." },
 ]
 
 [[pillars]]
@@ -83,25 +83,25 @@ cta = "Get Beonux Live ISO"
 url = "https://github.com/beonux/beonux-iso"
 
 [[highlights]]
-topic = "CACHYOS PERFORMANCE"
-title = "BORE scheduler, x86-64-v3 & znver4 builds, and zram tuned for responsiveness."
-meta = "Low latency · Desktop ready"
+topic = "APPIMAGE-FIRST APPS"
+title = "Portable AppImage apps with native XDG user data and clean desktop integration."
+meta = "Zero runtime lock-in · Predictable builds"
+url = "https://github.com/beonux/beonux-settings"
+
+[[highlights]]
+topic = "POST-QUANTUM READY"
+title = "SHA-512 dm-verity root integrity paired with X25519MLKEM768 hybrid TLS & SSH."
+meta = "NIST FIPS 203 · Zero listening ports"
 url = "https://github.com/beonux/beonux-src"
 
 [[highlights]]
-topic = "FAIL-SAFE UPDATES"
-title = "Hermetic EROFS /usr with dm-verity and automatic A/B recovery on boot."
-meta = "systemd-boot · Zero breakage"
+topic = "FAIL-SAFE A/B UPDATES"
+title = "Read-only EROFS /usr with systemd-boot health checks and automatic rollback."
+meta = "systemd-sysupdate · Zero breakage"
 url = "https://github.com/beonux/beonux-upgrade"
 
-[[highlights]]
-topic = "ZERO-BLOAT PRIVACY"
-title = "Zero open listening ports, nftables firewall, AppArmor, and zero telemetry."
-meta = "Auditable · 100% open source"
-url = "https://github.com/beonux/beonux-settings"
-
 [finale]
-headline = ["Ready for a faster,", "calmer Linux desktop?"]
+headline = ["Ready for a faster,", "unbreakable Linux desktop?"]
 lede = "Download the Live ISO, explore the source, and join us in building Beonux."
 cta = "Get started with Beonux"
 url = "https://github.com/beonux/beonux-iso"

@@ -399,12 +399,12 @@ def build_readme(cfg: dict, alts: dict[str, str]) -> str:
         "",
         picture(f"assets/section-{sh['key']}-dark.svg", f"assets/section-{sh['key']}-light.svg", alts[f"section-{sh['key']}"]),
         "",
-        f'<a href="{gh}/beonux-shell"><img src="assets/beonux-demo.gif" width="100%" alt="Beonux OS live desktop tour: centered Plymouth b boot splash, greeter, Dusk Wayland desktop, app launcher, Control Centre, Workspace Overview, Kitty terminal, and Yazi file manager."></a>',
+        f'<a href="{gh}/beonux-shell"><img src="assets/beonux-demo.gif" width="100%" alt="Beonux OS live desktop tour: Dusk greeter, Wayland desktop, app launcher, Kitty terminal, Yazi file manager, and power menu."></a>',
         "",
         "<p>",
         '<a href="https://github.com/beonux/beonux-shell"><img src="assets/screen-desktop.jpg" width="32.6%" alt="Beonux OS Dusk Wayland desktop with Niri scrollable tiling and beonux-shell top bar"></a>',
-        '<a href="https://github.com/beonux/beonux-shell"><img src="assets/screen-control-centre.jpg" width="32.6%" alt="Beonux Shell Control Centre with quick audio, network, and Dusk/Porcelain theme controls"></a>',
-        '<a href="https://github.com/beonux/beonux-shell"><img src="assets/screen-overview.jpg" width="32.6%" alt="Beonux OS Niri workspace overview across multiple open windows"></a>',
+        '<a href="https://github.com/beonux/beonux-shell"><img src="assets/screen-launcher.jpg" width="32.6%" alt="Beonux Shell application launcher in Dusk theme with instant keyboard search"></a>',
+        '<a href="https://github.com/beonux/beonux-shell"><img src="assets/screen-files.jpg" width="32.6%" alt="Beonux OS scrollable tiling workspace with Kitty terminal and Yazi file manager"></a>',
         "</p>",
         "",
         f'<p align="right"><a href="{sh["more"]}">{escape(sh["more_label"])} ›</a></p>',
@@ -472,8 +472,8 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
         f'<a class="media-frame" href="{gh}/beonux-shell"><img src="assets/beonux-demo.gif" alt="Beonux OS live desktop tour"></a>',
         '<div class="grid-3">'
         f'<a class="media-frame" href="{gh}/beonux-shell"><img src="assets/screen-desktop.jpg" alt="Beonux Dusk Desktop"></a>'
-        f'<a class="media-frame" href="{gh}/beonux-shell"><img src="assets/screen-control-centre.jpg" alt="Beonux Control Centre"></a>'
-        f'<a class="media-frame" href="{gh}/beonux-shell"><img src="assets/screen-overview.jpg" alt="Beonux Workspace Overview"></a>'
+        f'<a class="media-frame" href="{gh}/beonux-shell"><img src="assets/screen-launcher.jpg" alt="Beonux App Launcher"></a>'
+        f'<a class="media-frame" href="{gh}/beonux-shell"><img src="assets/screen-files.jpg" alt="Beonux Terminal and Yazi"></a>'
         '</div>',
         f'<p class="more"><a href="{sh["more"]}">{escape(sh["more_label"])} ›</a></p>',
     ]

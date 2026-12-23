@@ -1,0 +1,107 @@
+# Source for the public organisation profile. Run make check after editing.
+
+org = "beonux"
+github = "https://github.com/beonux"
+version = "0.0.1"
+
+[hero]
+eyebrow = "Beonux OS · Immutable Linux"
+headline = ["Room to work.", "Space to move."]
+lede = ["Open another window without shrinking the last one.", "Beonux pairs niri with a read-only Linux core."]
+
+[numbers]
+eyebrow = "Why Beonux"
+headline = "Made for the way you work."
+note = "Choose a build for your processor. Keep your tools and files in your home folder."
+stats = [{value = "v3 · Zen", label = "Two starting points for Intel and AMD"}, {value = "A / B", label = "Boot health checks before approval"}, {value = "SSH", label = "Hybrid post-quantum key exchange"}, {value = "AppImage", label = "Your apps in ~/Applications"}]
+
+[showcase]
+key = "experience"
+eyebrow = "Desktop Tour"
+headline = "Keep your place."
+lede = "Move through a row of windows with niri. Open the launcher, check your controls and switch from Dusk to Porcelain."
+more = "https://github.com/beonux/beonux-shell/tree/feat/v0.0.1"
+more_label = "Explore beonux-shell"
+
+[[pillars]]
+key = "core"
+eyebrow = "Core OS & Installer"
+headline = "Try the desktop first."
+lede = "Start with the live USB guide. Explore the desktop or inspect the image before you choose a disk."
+more = "https://github.com/beonux/beonux-iso/tree/feat/v0.0.1"
+more_label = "Explore the live preview"
+repos = [
+  { name = "beonux-iso", lang = "Shell", icon = "bootloader", text = "Build a live session and inspect the guided installer." },
+  { name = "beonux-src", lang = "Shell", icon = "distributor-logo", text = "Choose a CachyOS profile and inspect the protected /usr image." },
+  { name = "beonux-upgrade", lang = "Rust", icon = "gnome-system-monitor", text = "Check the installed version and review the next boot." },
+  { name = "beonux-settings", lang = "Shell", icon = "beonux-ctl", text = "Set first-login preferences and review SSH and firewall rules." },
+]
+
+[[pillars]]
+key = "desktop"
+eyebrow = "Desktop & Design"
+headline = "One desktop, two finishes."
+lede = "From the centred b at boot to the last window you close, the same shapes and controls follow you through the day."
+more = "https://github.com/beonux/beonux-icons"
+more_label = "Explore Icons & Design"
+repos = [
+  { name = "beonux-shell", lang = "QML", icon = "gnome-settings-theme", text = "Open apps, switch workspaces and change the light." },
+  { name = "beonux-icons", lang = "Python", icon = "cs-themes", text = "Find the same symbols in Dusk and Porcelain." },
+  { name = "beonux-press", lang = "Markdown", icon = "bash", text = "Check facts, images and review notes before publication." },
+  { name = ".github", lang = "Python", icon = "gnome-logs", text = "Edit this profile and preview both colour schemes." },
+]
+
+[spotlight]
+eyebrow = "LIVE USB · PREVIEW"
+headline = "Take the desktop for a spin."
+lede = ["Our target is a usable workspace in 60 seconds. Timing depends on your hardware.", "The installer opens in a terminal. Close it to explore the live session.", "Installing erases the selected drive. Test with a disposable disk first."]
+cta = "Read the live USB guide"
+url = "https://github.com/beonux/beonux-iso/tree/feat/v0.0.1"
+
+[[highlights]]
+topic = "YOUR APPS"
+title = "Keep AppImages in your home folder. Use Distrobox for Arch tools."
+meta = "AppImage · Podman"
+url = "https://github.com/beonux/beonux-settings/tree/feat/v0.0.1"
+
+[[highlights]]
+topic = "POST-QUANTUM SSH"
+title = "Prefer ML-KEM-768 with X25519 on compatible SSH connections."
+meta = "Classical fallback available"
+url = "https://github.com/beonux/beonux-src/tree/feat/v0.0.1"
+
+[[highlights]]
+topic = "BOOT HEALTH"
+title = "Check the greeter and failed services before accepting a boot."
+meta = "A/B recovery in testing"
+url = "https://github.com/beonux/beonux-upgrade/tree/feat/v0.0.1"
+
+[finale]
+headline = ["Start with", "a closer look."]
+lede = "See the desktop, read the build notes and decide what to test."
+cta = "Explore Beonux"
+url = "https://github.com/beonux/beonux-iso/tree/feat/v0.0.1"
+
+[[links]]
+label = "Live USB guide"
+url = "https://github.com/beonux/beonux-iso/tree/feat/v0.0.1"
+
+[[links]]
+label = "Core OS"
+url = "https://github.com/beonux/beonux-src/tree/feat/v0.0.1"
+
+[[links]]
+label = "beonux-shell"
+url = "https://github.com/beonux/beonux-shell/tree/feat/v0.0.1"
+
+[[links]]
+label = "beonux-icons"
+url = "https://github.com/beonux/beonux-icons"
+
+[[links]]
+label = "Settings"
+url = "https://github.com/beonux/beonux-settings/tree/feat/v0.0.1"
+
+[[links]]
+label = "Upgrade"
+url = "https://github.com/beonux/beonux-upgrade/tree/feat/v0.0.1"

@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/beonux/.github/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/.github/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
-  <a href="https://github.com/beonux/.github/tree/feat/v0.0.1"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
+  <a href="https://github.com/beonux/.github/tree/main"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
   <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-guide-4349C8?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/.github"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/.github?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge" alt="License: MIT" height="28" /></a>
@@ -59,7 +59,7 @@
 
 ## Install
 
-**First visit?** [Watch the desktop](https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif) or [read the live USB guide](https://github.com/beonux/beonux-iso/tree/feat/v0.0.1). Version 0.0.1 is a source preview. The tour shows a running shell. A verified public ISO is still pending.
+**First visit?** [Watch the desktop](https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif) or [read the live USB guide](https://github.com/beonux/beonux-iso/tree/main). Version 0.0.1 is a source preview. The tour shows a running shell. A verified public ISO is still pending.
 
 To work on the organisation profile, clone its sources.
 
@@ -89,14 +89,23 @@ Open [the local preview](http://127.0.0.1:8000/preview.html) and switch your sys
 
 ## The Beonux ecosystem
 
-| Component | Purpose | Use case |
-| :--- | :--- | :--- |
-| [beonux-src](https://github.com/beonux/beonux-src/tree/feat/v0.0.1) | System image | Choose a CPU profile and inspect the protected system files |
-| [beonux-iso](https://github.com/beonux/beonux-iso/tree/feat/v0.0.1) | Live USB | Try the desktop before choosing a disk |
-| [beonux-upgrade](https://github.com/beonux/beonux-upgrade/tree/feat/v0.0.1) | Updates | Check the running version and the next boot |
-| [beonux-shell](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1) | Desktop | Find an app or switch between Dusk and Porcelain |
-| [beonux-icons](https://github.com/beonux/beonux-icons) | Icons | Recognise the same controls in either palette |
-| [beonux-settings](https://github.com/beonux/beonux-settings/tree/feat/v0.0.1) | First login | Start with familiar shortcuts and keep your own changes |
+Start with the [Beonux website](https://beonux.github.io/) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md) to try it on your hardware.
+
+| Area | Repository | What you’ll find |
+| --- | --- | --- |
+| Discover | [beonux.github.io](https://github.com/beonux/beonux.github.io) | Explore the website and see how the desktop works. |
+| Discover | [beonux-wiki](https://github.com/beonux/beonux-wiki) | Read the handbook, from the first boot to troubleshooting. |
+| Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Build live USB media and try the desktop. |
+| Install | [beonux-src](https://github.com/beonux/beonux-src) | Inspect the CachyOS image, CPU profiles and verified system files. |
+| Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Find the configuration and themes for the graphical installer. |
+| Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the Beonux boot splash. |
+| Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
+| Desktop | [beonux-icons](https://github.com/beonux/beonux-icons) | Browse the icons for the Dusk and Porcelain themes. |
+| Desktop | [beonux-settings](https://github.com/beonux/beonux-settings) | Find the default shortcuts, terminal settings and session configuration. |
+| Maintenance | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Check for an update, try it once and choose which system to keep. |
+| Maintenance | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Inspect the EFI recovery tools for boot slots and Btrfs snapshots. |
+| Project | [beonux-press](https://github.com/beonux/beonux-press) | Find screenshots, artwork and notes for reviewers. |
+| Project | [.github](https://github.com/beonux/.github) | Visit the organization profile and find the community guidelines. |
 
 ---
 
@@ -178,7 +187,7 @@ Edit [profile.toml](profile.toml) for the organisation profile. [The generator](
 
 ## Examples
 
-**For your first session**, try the [shell shortcuts](https://github.com/beonux/beonux-settings/tree/feat/v0.0.1). **For an image review**, follow the [core verification steps](https://github.com/beonux/beonux-src/tree/feat/v0.0.1#examples).
+**For your first session**, try the [shell shortcuts](https://github.com/beonux/beonux-settings/tree/main). **For an image review**, follow the [core verification steps](https://github.com/beonux/beonux-src/tree/main#examples).
 
 ---
 
@@ -194,7 +203,7 @@ This repository generates the GitHub profile. It cannot install Linux. Use a dis
 make check
 ```
 
-Run `make check` twice and inspect `git diff`. A second build should leave the same output. For the USB target, use the procedure in the [ISO project](https://github.com/beonux/beonux-iso/tree/feat/v0.0.1/docs/BENCHMARKS.md).
+Run `make check` twice and inspect `git diff`. A second build should leave the same output. For the USB target, use the procedure in the [ISO project](https://github.com/beonux/beonux-iso/tree/main/docs/BENCHMARKS.md).
 
 ---
 
@@ -210,8 +219,8 @@ Use [.github security policy](SECURITY.md) for vulnerability reports. Keep sensi
 
 - [Organisation profile](profile/README.md)
 - [Source of the text](profile.toml)
-- [Press and review materials](https://github.com/beonux/beonux-press/tree/feat/v0.0.1)
-- [Desktop tour and full-size screenshots](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1#see-it-in-action)
+- [Press and review materials](https://github.com/beonux/beonux-press/tree/main)
+- [Desktop tour and full-size screenshots](https://github.com/beonux/beonux-shell/tree/main#see-it-in-action)
 - [Beonux organisation](https://github.com/beonux)
 
 ---

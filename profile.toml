@@ -32,11 +32,12 @@ more = "https://github.com/beonux/beonux-iso"
 more_label = "Explore the live preview"
 repos = [
   { name = "beonux-iso", lang = "Shell", icon = "bootloader", text = "Build a live session and inspect the guided installer." },
-  { name = "beonux-src", lang = "Shell", icon = "distributor-logo", text = "Choose a CachyOS profile and inspect the protected /usr image." },
+  { name = "beonux-core", lang = "Shell", icon = "distributor-logo", text = "Choose a CachyOS profile and inspect the protected /usr image." },
   { name = "beonux-recovery", lang = "Shell", icon = "bootloader", text = "Inspect the EFI recovery tools for boot slots and Btrfs snapshots." },
   { name = "beonux-calamares", lang = "Config", icon = "beonux-ctl", text = "Find the configuration and themes for the graphical installer." },
   { name = "beonux-plymouth", lang = "Plymouth", icon = "distributor-logo", text = "See the Beonux boot splash." },
   { name = "beonux-upgrade", lang = "Rust", icon = "gnome-system-monitor", text = "Check the installed version and review the next boot." },
+  { name = "beonux-decisions", lang = "Rust", icon = "gnome-system-monitor", text = "Read the rules for updates and rollback, and their proofs." },
   { name = "beonux-settings", lang = "Shell", icon = "beonux-ctl", text = "Set first-login preferences and review SSH and firewall rules." },
 ]
 
@@ -50,6 +51,7 @@ more_label = "Explore Icons & Design"
 repos = [
   { name = "beonux-shell", lang = "QML", icon = "gnome-settings-theme", text = "Open apps, switch workspaces and change the light." },
   { name = "beonux-icons", lang = "Python", icon = "cs-themes", text = "Find the same symbols in Dusk and Porcelain." },
+  { name = "beonux-fonts", lang = "Fonts", icon = "gnome-settings-theme", text = "Get Beonux Sans, its terminal cut and the language fonts." },
 ]
 
 [[pillars]]
@@ -83,7 +85,7 @@ url = "https://github.com/beonux/beonux-settings"
 topic = "POST-QUANTUM SSH"
 title = "Prefer ML-KEM-768 with X25519 on compatible SSH connections."
 meta = "Classical fallback available"
-url = "https://github.com/beonux/beonux-src"
+url = "https://github.com/beonux/beonux-core"
 
 [[highlights]]
 topic = "BOOT HEALTH"

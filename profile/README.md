@@ -21,17 +21,19 @@ Move through a row of windows with niri. Open the launcher, check your controls 
 ### Core OS & Installer
 
 - [beonux-iso](https://github.com/beonux/beonux-iso) — Build a live session and inspect the guided installer.
-- [beonux-src](https://github.com/beonux/beonux-src) — Choose a CachyOS profile and inspect the protected /usr image.
+- [beonux-core](https://github.com/beonux/beonux-core) — Choose a CachyOS profile and inspect the protected /usr image.
 - [beonux-recovery](https://github.com/beonux/beonux-recovery) — Inspect the EFI recovery tools for boot slots and Btrfs snapshots.
 - [beonux-calamares](https://github.com/beonux/beonux-calamares) — Find the configuration and themes for the graphical installer.
 - [beonux-plymouth](https://github.com/beonux/beonux-plymouth) — See the Beonux boot splash.
 - [beonux-upgrade](https://github.com/beonux/beonux-upgrade) — Check the installed version and review the next boot.
+- [beonux-decisions](https://github.com/beonux/beonux-decisions) — Read the rules for updates and rollback, and their proofs.
 - [beonux-settings](https://github.com/beonux/beonux-settings) — Set first-login preferences and review SSH and firewall rules.
 
 ### Desktop & Design
 
 - [beonux-shell](https://github.com/beonux/beonux-shell) — Open apps, switch workspaces and change the light.
 - [beonux-icons](https://github.com/beonux/beonux-icons) — Find the same symbols in Dusk and Porcelain.
+- [beonux-fonts](https://github.com/beonux/beonux-fonts) — Get Beonux Sans, its terminal cut and the language fonts.
 
 ### Guides & community
 

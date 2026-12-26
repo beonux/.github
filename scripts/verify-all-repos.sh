@@ -18,7 +18,7 @@ SKIP_FETCH=0
 ONLY_REPO=""
 
 ALL_REPOS=(
-    beonux-src
+    beonux-core
     beonux-upgrade
     beonux-iso
     beonux-recovery

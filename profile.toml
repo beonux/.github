@@ -38,6 +38,7 @@ repos = [
   { name = "beonux-plymouth", lang = "Plymouth", icon = "distributor-logo", text = "See the Beonux boot splash." },
   { name = "beonux-upgrade", lang = "Rust", icon = "gnome-system-monitor", text = "Check the installed version and review the next boot." },
   { name = "beonux-decisions", lang = "Rust", icon = "gnome-system-monitor", text = "Read the rules for updates and rollback, and their proofs." },
+  { name = "beonux-ai", lang = "Python", icon = "beonux-ctl", text = "Meet the offline assistant, off until you turn it on." },
   { name = "beonux-settings", lang = "Shell", icon = "beonux-ctl", text = "Set first-login preferences and review SSH and firewall rules." },
 ]
 

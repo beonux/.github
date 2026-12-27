@@ -27,6 +27,7 @@ Move through a row of windows with niri. Open the launcher, check your controls 
 - [beonux-plymouth](https://github.com/beonux/beonux-plymouth) — See the Beonux boot splash.
 - [beonux-upgrade](https://github.com/beonux/beonux-upgrade) — Check the installed version and review the next boot.
 - [beonux-decisions](https://github.com/beonux/beonux-decisions) — Read the rules for updates and rollback, and their proofs.
+- [beonux-ai](https://github.com/beonux/beonux-ai) — Meet the offline assistant, off until you turn it on.
 - [beonux-settings](https://github.com/beonux/beonux-settings) — Set first-login preferences and review SSH and firewall rules.
 
 ### Desktop & Design

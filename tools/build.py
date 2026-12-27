@@ -406,7 +406,7 @@ def build_readme(cfg: dict) -> str:
         "Open a window beside the last one and move through your workspace with niri. "
         "Beonux keeps system files read-only and gives you a writable home folder for your apps and documents.", "",
         nav, "", "## Desktop tour", "", cfg["showcase"]["lede"], "",
-        f'[![Beonux desktop in Dusk](https://cloudcdn.pro/beonux-shell/v1/images/desktop-0.0.1.webp)]({gh}/beonux-shell)', "",
+        f'[![Beonux desktop in Dusk](https://cloudcdn.pro/beonux-shell/v1/images/desktop-1600-0.0.1.webp)]({gh}/beonux-shell)', "",
         "[Watch the shell demo](https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif)", "",
         "## Ecosystem", "",
     ]
@@ -439,9 +439,9 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
         f'<p class="nav">{nav}</p>',
         pic("numbers"),
         pic(f"section-{sh['key']}"),
-        f'<a class="media-frame" href="{gh}/beonux-shell"><img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif" alt="Beonux OS live desktop tour"></a>',
+        f'<a class="media-frame" href="{gh}/beonux-shell"><img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-1200-0.0.1.webp" alt="Beonux OS live desktop tour"></a>',
         '<div class="grid-3">'
-        f'<a class="media-frame" href="{gh}/beonux-shell"><img src="https://cloudcdn.pro/beonux-shell/v1/images/desktop-0.0.1.webp" alt="Beonux Dusk Desktop"></a>'
+        f'<a class="media-frame" href="{gh}/beonux-shell"><img src="https://cloudcdn.pro/beonux-shell/v1/images/desktop-1600-0.0.1.webp" alt="Beonux Dusk Desktop"></a>'
         f'<a class="media-frame" href="{gh}/beonux-shell"><img src="https://cloudcdn.pro/beonux-shell/v1/images/launcher-0.0.1.webp" alt="Beonux App Launcher"></a>'
         f'<a class="media-frame" href="{gh}/beonux-shell"><img src="https://cloudcdn.pro/beonux-shell/v1/images/light-0.0.1.webp" alt="Porcelain desktop"></a>'
         '</div>',

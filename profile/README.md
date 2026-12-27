@@ -12,7 +12,7 @@ Open a window beside the last one and move through your workspace with niri. Beo
 
 Move through a row of windows with niri. Open the launcher, check your controls and switch from Dusk to Porcelain.
 
-[![Beonux desktop in Dusk](https://cloudcdn.pro/beonux-shell/v1/images/desktop-0.0.1.webp)](https://github.com/beonux/beonux-shell)
+[![Beonux desktop in Dusk](https://cloudcdn.pro/beonux-shell/v1/images/desktop-1600-0.0.1.webp)](https://github.com/beonux/beonux-shell)
 
 [Watch the shell demo](https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif)
 

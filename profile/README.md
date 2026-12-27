@@ -6,7 +6,7 @@
 
 Open a window beside the last one and move through your workspace with niri. Beonux keeps system files read-only and gives you a writable home folder for your apps and documents.
 
-[Website](https://beonux.github.io/) · [Handbook](https://beonux.github.io/beonux-wiki/) · [Live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md)
+[Website](https://beonux.com/) · [Handbook](https://beonux.github.io/beonux-wiki/) · [Live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md)
 
 ## Desktop tour
 

@@ -61,7 +61,7 @@ key = "project"
 eyebrow = "Guides & community"
 headline = "Get to know Beonux."
 lede = "Tour the desktop, read the handbook or find the artwork and notes behind the project."
-more = "https://beonux.github.io/"
+more = "https://beonux.com/"
 more_label = "Visit the website"
 repos = [
   { name = "beonux-press", lang = "Markdown", icon = "bash", text = "Check facts, images and review notes before publication." },
@@ -103,7 +103,7 @@ url = "https://github.com/beonux/beonux-iso"
 
 [[links]]
 label = "Website"
-url = "https://beonux.github.io/"
+url = "https://beonux.com/"
 
 [[links]]
 label = "Handbook"

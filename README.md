@@ -89,7 +89,7 @@ Open [the local preview](http://127.0.0.1:8000/preview.html) and switch your sys
 
 ## The Beonux ecosystem
 
-Start with the [Beonux website](https://beonux.github.io/) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md) to try it on your hardware.
+Start with the [Beonux website](https://beonux.com/) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md) to try it on your hardware.
 
 | Area | Repository | What you’ll find |
 | --- | --- | --- |

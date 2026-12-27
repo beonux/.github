@@ -33,6 +33,7 @@ Move through a row of windows with niri. Open the launcher, check your controls 
 ### Desktop & Design
 
 - [beonux-shell](https://github.com/beonux/beonux-shell) — Open apps, switch workspaces and change the light.
+- [beonux-makiniri](https://github.com/beonux/beonux-makiniri) — Follow the scrolling window manager, a Mac app today.
 - [beonux-icons](https://github.com/beonux/beonux-icons) — Find the same symbols in Dusk and Porcelain.
 - [beonux-fonts](https://github.com/beonux/beonux-fonts) — Get Beonux Sans, its terminal cut and the language fonts.
 

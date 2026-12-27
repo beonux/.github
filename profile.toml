@@ -51,6 +51,7 @@ more = "https://github.com/beonux/beonux-icons"
 more_label = "Explore Icons & Design"
 repos = [
   { name = "beonux-shell", lang = "QML", icon = "gnome-settings-theme", text = "Open apps, switch workspaces and change the light." },
+  { name = "beonux-makiniri", lang = "Rust", icon = "gnome-settings-theme", text = "Follow the scrolling window manager, a Mac app today." },
   { name = "beonux-icons", lang = "Python", icon = "cs-themes", text = "Find the same symbols in Dusk and Porcelain." },
   { name = "beonux-fonts", lang = "Fonts", icon = "gnome-settings-theme", text = "Get Beonux Sans, its terminal cut and the language fonts." },
 ]

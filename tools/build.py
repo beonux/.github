@@ -14,6 +14,9 @@ from xml.sax.saxutils import escape as xml_escape, quoteattr
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 ICONS_DIR = ASSETS / "icons"
+# Where the profile page loads its drawings: a cloudcdn.pro route that reads
+# assets/ on main and keeps the last good copy when GitHub's file server fails.
+DRAWINGS = "https://cloudcdn.pro/live/beonux"
 PROFILE_DIR = ROOT / "profile"
 
 W = 1280
@@ -326,7 +329,9 @@ def draw_card(t: dict, repo: dict, version: str) -> Doc:
     lines = wrap_text(repo["text"], 21, 540)[:2]
     doc = Doc(630, 230, f"{repo['name']}: {repo['text']} ({repo['lang']})")
     _panel(doc, t["tile"], radius=26)
-    doc.add(f'<image href="{icon_uri(repo["icon"])}" x="42" y="42" width="38" height="38"/>')
+    # The plain mark is drawn in white, so give it the theme's ink.
+    icon = logo_uri(t["ink"]) if repo["icon"] == "distributor-logo" else icon_uri(repo["icon"])
+    doc.add(f'<image href="{icon}" x="42" y="42" width="38" height="38"/>')
     doc.text(92, 71, repo["name"], 30, t["ink"], weight=600, tracking=-0.02)
     doc.add(
         f'<path d="M572 52L590 52L590 70M590 52L568 74" '
@@ -410,10 +415,10 @@ def build_readme(cfg: dict, alts: dict[str, str]) -> str:
         "",
         picture(f"assets/section-{sh['key']}-dark.svg", f"assets/section-{sh['key']}-light.svg", alts[f"section-{sh['key']}"]),
         "",
-        f'<a href="{gh}/beonux-shell/tree/feat/v0.0.1"><img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif" width="100%" alt="Beonux Shell opens the launcher and control centre, then switches to Porcelain."></a>',
+        f'<a href="{gh}/beonux-shell/tree/feat/v0.0.1"><img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-1200-0.0.1.webp" width="100%" alt="Beonux Shell opens the launcher and control centre, then switches to Porcelain."></a>',
         "",
         "<p>",
-        '<a href="https://github.com/beonux/beonux-shell/tree/feat/v0.0.1"><img src="https://cloudcdn.pro/beonux-shell/v1/images/desktop-0.0.1.webp" width="32.6%" alt="Beonux OS Dusk Wayland desktop with Niri scrollable tiling and beonux-shell top bar"></a>',
+        '<a href="https://github.com/beonux/beonux-shell/tree/feat/v0.0.1"><img src="https://cloudcdn.pro/beonux-shell/v1/images/desktop-1600-0.0.1.webp" width="32.6%" alt="Beonux OS Dusk Wayland desktop with Niri scrollable tiling and beonux-shell top bar"></a>',
         '<a href="https://github.com/beonux/beonux-shell/tree/feat/v0.0.1"><img src="https://cloudcdn.pro/beonux-shell/v1/images/launcher-0.0.1.webp" width="32.6%" alt="Beonux Shell application launcher in Dusk theme with instant keyboard search"></a>',
         '<a href="https://github.com/beonux/beonux-shell/tree/feat/v0.0.1"><img src="https://cloudcdn.pro/beonux-shell/v1/images/light-0.0.1.webp" width="32.6%" alt="Porcelain desktop with the floating dock"></a>',
         "</p>",
@@ -480,9 +485,9 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
         f'<p class="nav">{nav}</p>',
         pic("numbers"),
         pic(f"section-{sh['key']}"),
-        f'<a class="media-frame" href="{gh}/beonux-shell/tree/feat/v0.0.1"><img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif" alt="Beonux OS live desktop tour"></a>',
+        f'<a class="media-frame" href="{gh}/beonux-shell/tree/feat/v0.0.1"><img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-1200-0.0.1.webp" alt="Beonux OS live desktop tour"></a>',
         '<div class="grid-3">'
-        f'<a class="media-frame" href="{gh}/beonux-shell/tree/feat/v0.0.1"><img src="https://cloudcdn.pro/beonux-shell/v1/images/desktop-0.0.1.webp" alt="Beonux Dusk Desktop"></a>'
+        f'<a class="media-frame" href="{gh}/beonux-shell/tree/feat/v0.0.1"><img src="https://cloudcdn.pro/beonux-shell/v1/images/desktop-1600-0.0.1.webp" alt="Beonux Dusk Desktop"></a>'
         f'<a class="media-frame" href="{gh}/beonux-shell/tree/feat/v0.0.1"><img src="https://cloudcdn.pro/beonux-shell/v1/images/launcher-0.0.1.webp" alt="Beonux App Launcher"></a>'
         f'<a class="media-frame" href="{gh}/beonux-shell/tree/feat/v0.0.1"><img src="https://cloudcdn.pro/beonux-shell/v1/images/light-0.0.1.webp" alt="Porcelain desktop"></a>'
         '</div>',
@@ -611,7 +616,7 @@ def main() -> int:
         orphan.unlink()
 
     readme = build_readme(cfg, alts)
-    readme = readme.replace('src="assets/', 'src="../assets/').replace('srcset="assets/', 'srcset="../assets/')
+    readme = readme.replace('src="assets/', f'src="{DRAWINGS}/').replace('srcset="assets/', f'srcset="{DRAWINGS}/')
     (PROFILE_DIR / "README.md").write_text(readme, encoding="utf-8")
     (ROOT / "preview.html").write_text(build_preview_html(cfg, alts), encoding="utf-8")
     print(f"Generated {len(written)} SVG panels, profile/README.md, and preview.html")

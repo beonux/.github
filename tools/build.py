@@ -103,11 +103,11 @@ THEMES = {
         "mute": "#52546A",
         "accent": "#4349C8",
         "glow": "#7C83FF",
-        "glow2": "#9CA2FF",
+        "glow2": "#ACB2FF",
         "deep": "#0D0D18",
         "deep_ink": "#F3F4F8",
         "deep_mute": "#A4A6BE",
-        "deep_accent": "#9CA2FF",
+        "deep_accent": "#ACB2FF",
         "wall": "light",
         "deep_wall": "dark",
     },
@@ -119,7 +119,7 @@ THEMES = {
         "rule": "#2A2B40",
         "ink": "#F3F4F8",
         "mute": "#A4A6BE",
-        "accent": "#9CA2FF",
+        "accent": "#ACB2FF",
         "glow": "#5865F2",
         "glow2": "#4349C8",
         "deep": "#F3F4F8",
@@ -478,9 +478,9 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
 <title>Beonux · GitHub Organization Profile Preview</title>
 <style>
   :root{{--bg:#ffffff;--fg:#0D0D18;--mute:#52546A;--rule:#D6D8E4;--chip:#F3F4F8;--accent:#4349C8;--sel:#0D0D18;--selfg:#F3F4F8;--wall:url('assets/wallpaper-light.jpg')}}
-  @media (prefers-color-scheme: dark){{:root{{--bg:#0D1117;--fg:#F3F4F8;--mute:#A4A6BE;--rule:#2A2B40;--chip:#161626;--accent:#9CA2FF;--sel:#F3F4F8;--selfg:#0D0D18;--wall:url('assets/wallpaper-dark.jpg')}}}}
+  @media (prefers-color-scheme: dark){{:root{{--bg:#0D1117;--fg:#F3F4F8;--mute:#A4A6BE;--rule:#2A2B40;--chip:#161626;--accent:#ACB2FF;--sel:#F3F4F8;--selfg:#0D0D18;--wall:url('assets/wallpaper-dark.jpg')}}}}
   body.force-light{{--bg:#ffffff;--fg:#0D0D18;--mute:#52546A;--rule:#D6D8E4;--chip:#F3F4F8;--accent:#4349C8;--sel:#0D0D18;--selfg:#F3F4F8;--wall:url('assets/wallpaper-light.jpg')}}
-  body.force-dark{{--bg:#0D1117;--fg:#F3F4F8;--mute:#A4A6BE;--rule:#2A2B40;--chip:#161626;--accent:#9CA2FF;--sel:#F3F4F8;--selfg:#0D0D18;--wall:url('assets/wallpaper-dark.jpg')}}
+  body.force-dark{{--bg:#0D1117;--fg:#F3F4F8;--mute:#A4A6BE;--rule:#2A2B40;--chip:#161626;--accent:#ACB2FF;--sel:#F3F4F8;--selfg:#0D0D18;--wall:url('assets/wallpaper-dark.jpg')}}
   *{{box-sizing:border-box}}
   body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 {FONT_SANS};transition:background .2s;position:relative}}
   body::before{{content:"";position:fixed;inset:0;background-image:var(--wall);background-size:cover;background-position:center;opacity:.14;pointer-events:none;z-index:-1}}

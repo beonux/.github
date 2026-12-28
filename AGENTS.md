@@ -1,6 +1,6 @@
 # Beonux Organization Profile Agent Instructions
 
-Until the January 1, 2027 launch merge to `origin/main`, keep all release work on `feat/v0.0.1`. Do not increment the release version or merge the launch PR before then.
+Until the launch merge to `origin/main`, keep all release work on `feat/v0.0.1`. The launch waits for the signed Beonux image and has no date. Do not increment the release version or merge the launch PR before the owner says so.
 
 - **Versioning:** Starts at `0.0.1` and increments by `0.0.1`.
 - **Branching:** Work on `feat/v<next-version>`; `main` stays empty until PR merge.

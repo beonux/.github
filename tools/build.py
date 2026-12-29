@@ -425,7 +425,7 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
     nav = " &nbsp;·&nbsp; ".join(f'<a href="{l["url"]}">{escape(l["label"])}</a>' for l in cfg["links"])
     sh = cfg["showcase"]
 
-    def pic(name: str, width: str = "100%") -> str:
+    def themed_picture(name: str, width: str = "100%") -> str:
         alt = escape(alts[name], quote=True)
         return (
             f'<span class="pic" style="width:{width}">'
@@ -437,10 +437,10 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
         )
 
     blocks = [
-        f'<a href="{gh}/beonux-iso">{pic("hero")}</a>',
+        f'<a href="{gh}/beonux-iso">{themed_picture("hero")}</a>',
         f'<p class="nav">{nav}</p>',
-        pic("numbers"),
-        pic(f"section-{sh['key']}"),
+        themed_picture("numbers"),
+        themed_picture(f"section-{sh['key']}"),
         f'<a class="media-frame" href="{gh}/beonux-shell"><img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-1200-0.0.1.webp" alt="Beonux OS live desktop tour"></a>',
         '<div class="grid-3">'
         f'<a class="media-frame" href="{gh}/beonux-shell"><img src="https://cloudcdn.pro/beonux-shell/v1/images/desktop-1600-0.0.1.webp" alt="Beonux Dusk Desktop"></a>'
@@ -451,22 +451,22 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
     ]
     for pillar in cfg["pillars"]:
         sec_key = f"section-{pillar['key']}"
-        blocks.append(pic(sec_key))
+        blocks.append(themed_picture(sec_key))
         cards = "".join(
-            f'<a class="card-link" href="{project_url(gh, r["name"])}">{pic(f"card-{r["name"]}")}</a>'
+            f'<a class="card-link" href="{project_url(gh, r["name"])}">{themed_picture(f"card-{r["name"]}")}</a>'
             for r in pillar["repos"]
         )
         blocks.append(f'<div class="grid-2">{cards}</div>')
         blocks.append(f'<p class="more"><a href="{pillar["more"]}">{escape(pillar["more_label"])} ›</a></p>')
 
-    blocks.append(f'<a href="{cfg["spotlight"]["url"]}">{pic("spotlight")}</a>')
+    blocks.append(f'<a href="{cfg["spotlight"]["url"]}">{themed_picture("spotlight")}</a>')
     hl = "".join(
-        f'<a class="card-link" href="{item["url"]}">{pic(f"highlight-{i}")}</a>'
+        f'<a class="card-link" href="{item["url"]}">{themed_picture(f"highlight-{i}")}</a>'
         for i, item in enumerate(cfg["highlights"], start=1)
     )
     blocks.append(f'<div class="grid-3">{hl}</div>')
     blocks.append(f'<p class="more"><a href="{gh}">Browse all Beonux repositories ›</a></p>')
-    blocks.append(f'<a href="{cfg["finale"]["url"]}">{pic("finale")}</a>')
+    blocks.append(f'<a href="{cfg["finale"]["url"]}">{themed_picture("finale")}</a>')
     blocks.append(
         '<p class="foot">Built from <code>profile.toml</code> in Beonux Dusk &amp; Porcelain. '
         'Immutable Arch &amp; CachyOS Linux · EROFS + dm-verity · beonux-shell.</p>'

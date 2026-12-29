@@ -47,7 +47,7 @@ if not result.wasSuccessful():
     sys.exit(1)
 
 counts = tracer.results().counts
-mods = ["scripts/i18n_catalog.py", "scripts/observability.py", "scripts/sbom.py"]
+mods = ["scripts/check_names.py", "scripts/i18n_catalog.py", "scripts/observability.py", "scripts/sbom.py"]
 all_ok = True
 for mod in mods:
     p = Path(mod)

@@ -6,6 +6,7 @@ build:
 check: build
 	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-readme.py
+	@python3 scripts/check_names.py
 	@test -f profile/README.md
 	@test -f assets/hero-dark.svg
 	@test -f assets/hero-light.svg

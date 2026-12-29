@@ -9,3 +9,4 @@ All notable changes to this project will be documented in this file.
 - Draw the plain mark on a card in the theme's ink, so it shows on a light background.
 - Follow standards v0.0.28. Diagrams say what they show, in light and dark, and a check keeps them so.
 - Lighten Periwinkle, the accent on dark surfaces, from `#9CA2FF` to `#ACB2FF`.
+- Name every test after what is true when it passes, and check the names of tests and functions in `make check`.

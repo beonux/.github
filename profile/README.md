@@ -4,13 +4,13 @@
 
 # Beonux OS
 
-Open a window beside the last one and move through your workspace with niri. Beonux keeps system files read-only and gives you a writable home folder for your apps and documents.
+Open a window beside the last one and find both where you left them. Beonux keeps system files read-only and gives you a writable home folder for your apps and documents.
 
 [Website](https://beonux.com/) · [Handbook](https://beonux.github.io/beonux-wiki/) · [Live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md)
 
 ## Desktop tour
 
-Move through a row of windows with niri. Open the launcher, check your controls and switch from Dusk to Porcelain.
+Your windows sit in one row, and keep their width. Open the launcher, check your controls and switch from Dusk to Porcelain.
 
 [![Beonux desktop in Dusk](https://cloudcdn.pro/beonux-shell/v1/images/desktop-1600-0.0.1.webp)](https://github.com/beonux/beonux-shell)
 
@@ -33,8 +33,9 @@ Move through a row of windows with niri. Open the launcher, check your controls 
 ### Desktop & Design
 
 - [beonux-shell](https://github.com/beonux/beonux-shell) — Open apps, switch workspaces and change the light.
-- [beonux-makiniri](https://github.com/beonux/beonux-makiniri) — Follow the scrolling window manager, a Mac app today.
+- [beonux-makiniri](https://github.com/beonux/beonux-makiniri) — The window manager of Beonux, and a Mac app with the same layout.
 - [beonux-icons](https://github.com/beonux/beonux-icons) — Find the same symbols in Dusk and Porcelain.
+- [beonux-wallpapers](https://github.com/beonux/beonux-wallpapers) — Take a wallpaper, in light and dark, and use it as you like.
 - [beonux-fonts](https://github.com/beonux/beonux-fonts) — Get Beonux Sans, its terminal cut and the language fonts.
 
 ### Guides & community

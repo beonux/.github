@@ -6,7 +6,7 @@
 
 Open a window beside the last one and find both where you left them. Beonux keeps system files read-only and gives you a writable home folder for your apps and documents.
 
-[Website](https://beonux.com/) · [Handbook](https://beonux.github.io/beonux-wiki/) · [Live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md)
+[Website](https://beonux.com/) · [Handbook](https://github.com/beonux/beonux-wiki) · [Live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md)
 
 ## Desktop tour
 
@@ -28,7 +28,7 @@ Your windows sit in one row, and keep their width. Open the launcher, check your
 - [beonux-upgrade](https://github.com/beonux/beonux-upgrade) — Check the installed version and review the next boot.
 - [beonux-decisions](https://github.com/beonux/beonux-decisions) — Read the rules for updates and rollback, and their proofs.
 - [beonux-ai](https://github.com/beonux/beonux-ai) — Meet the offline assistant, off until you turn it on.
-- [beonux-settings](https://github.com/beonux/beonux-settings) — Set first-login preferences and review SSH and firewall rules.
+- [beonux-settings](https://github.com/beonux/beonux-settings) — Find every setting of the desktop in one app.
 
 ### Desktop & Design
 
@@ -41,6 +41,7 @@ Your windows sit in one row, and keep their width. Open the launcher, check your
 ### Guides & community
 
 - [beonux-press](https://github.com/beonux/beonux-press) — Check facts, images and review notes before publication.
+- [beonux-i18n](https://github.com/beonux/beonux-i18n) — Help Beonux speak your language.
 - [beonux.github.io](https://github.com/beonux/beonux.github.io) — Explore the website and see how the desktop works.
 - [beonux-wiki](https://github.com/beonux/beonux-wiki) — Read the handbook, from the first boot to troubleshooting.
 - [.github](https://github.com/beonux/.github) — Edit this profile and preview both colour schemes.

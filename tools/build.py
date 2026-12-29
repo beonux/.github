@@ -326,7 +326,9 @@ def draw_card(t: dict, repo: dict, version: str) -> Doc:
     lines = wrap_text(repo["text"], 21, 540)[:2]
     doc = Doc(630, 230, f"{repo['name']}: {repo['text']} ({repo['lang']})")
     _panel(doc, t["tile"], radius=26)
-    doc.add(f'<image href="{icon_uri(repo["icon"])}" x="42" y="42" width="38" height="38"/>')
+    # The plain mark is drawn in white, so give it the theme's ink.
+    icon = logo_uri(t["ink"]) if repo["icon"] == "distributor-logo" else icon_uri(repo["icon"])
+    doc.add(f'<image href="{icon}" x="42" y="42" width="38" height="38"/>')
     doc.text(92, 71, repo["name"], 30, t["ink"], weight=600, tracking=-0.02)
     doc.add(
         f'<path d="M572 52L590 52L590 70M590 52L568 74" '

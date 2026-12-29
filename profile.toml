@@ -39,7 +39,7 @@ repos = [
   { name = "beonux-upgrade", lang = "Rust", icon = "gnome-system-monitor", text = "Check the installed version and review the next boot." },
   { name = "beonux-decisions", lang = "Rust", icon = "gnome-system-monitor", text = "Read the rules for updates and rollback, and their proofs." },
   { name = "beonux-ai", lang = "Python", icon = "beonux-ctl", text = "Meet the offline assistant, off until you turn it on." },
-  { name = "beonux-settings", lang = "Shell", icon = "beonux-ctl", text = "Set first-login preferences and review SSH and firewall rules." },
+  { name = "beonux-settings", lang = "Rust", icon = "beonux-ctl", text = "Find every setting of the desktop in one app." },
 ]
 
 [[pillars]]
@@ -66,6 +66,7 @@ more = "https://beonux.com/"
 more_label = "Visit the website"
 repos = [
   { name = "beonux-press", lang = "Markdown", icon = "bash", text = "Check facts, images and review notes before publication." },
+  { name = "beonux-i18n", lang = "Translations", icon = "gnome-logs", text = "Help Beonux speak your language." },
   { name = "beonux.github.io", lang = "Website", icon = "bash", text = "Explore the website and see how the desktop works." },
   { name = "beonux-wiki", lang = "Handbook", icon = "gnome-logs", text = "Read the handbook, from the first boot to troubleshooting." },
   { name = ".github", lang = "Python", icon = "gnome-logs", text = "Edit this profile and preview both colour schemes." },
@@ -82,7 +83,7 @@ url = "https://github.com/beonux/beonux-iso"
 topic = "YOUR APPS"
 title = "Keep AppImages in your home folder. Use Distrobox for Arch tools."
 meta = "AppImage · Podman"
-url = "https://github.com/beonux/beonux-settings"
+url = "https://github.com/beonux/beonux-core"
 
 [[highlights]]
 topic = "POST-QUANTUM SSH"
@@ -108,7 +109,7 @@ url = "https://beonux.com/"
 
 [[links]]
 label = "Handbook"
-url = "https://beonux.github.io/beonux-wiki/"
+url = "https://github.com/beonux/beonux-wiki"
 
 [[links]]
 label = "Live USB guide"

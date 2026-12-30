@@ -423,7 +423,7 @@ def build_readme(cfg: dict) -> str:
 
 def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
     gh = cfg["github"]
-    nav = " &nbsp;·&nbsp; ".join(f'<a href="{l["url"]}">{escape(l["label"])}</a>' for l in cfg["links"])
+    nav = " &nbsp;·&nbsp; ".join(f'<a href="{link["url"]}">{escape(link["label"])}</a>' for link in cfg["links"])
     sh = cfg["showcase"]
 
     def themed_picture(name: str, width: str = "100%") -> str:

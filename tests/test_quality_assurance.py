@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import ast
 import glob
-import os
 import re
 import sys
 import unittest

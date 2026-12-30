@@ -28,11 +28,10 @@ key = "core"
 eyebrow = "Core OS & Installer"
 headline = "Try the desktop first."
 lede = "Start with the live USB guide. Explore the desktop or inspect the image before you choose a disk."
-more = "https://github.com/beonux/beonux-iso"
+more = "https://github.com/beonux/beonux-core"
 more_label = "Explore the live preview"
 repos = [
-  { name = "beonux-iso", lang = "Shell", icon = "bootloader", text = "Build a live session and inspect the guided installer." },
-  { name = "beonux-core", lang = "Shell", icon = "distributor-logo", text = "Choose a CachyOS profile and inspect the protected /usr image." },
+  { name = "beonux-core", lang = "Shell", icon = "distributor-logo", text = "Build the system that you start from a USB stick or install." },
   { name = "beonux-recovery", lang = "Shell", icon = "bootloader", text = "Inspect the EFI recovery tools for boot slots and Btrfs snapshots." },
   { name = "beonux-calamares", lang = "Config", icon = "beonux-ctl", text = "Find the configuration and themes for the graphical installer." },
   { name = "beonux-plymouth", lang = "Plymouth", icon = "distributor-logo", text = "See the Beonux boot splash." },
@@ -40,6 +39,7 @@ repos = [
   { name = "beonux-decisions", lang = "Rust", icon = "gnome-system-monitor", text = "Read the rules for updates and rollback, and their proofs." },
   { name = "beonux-ai", lang = "Python", icon = "beonux-ctl", text = "Meet the offline assistant, off until you turn it on." },
   { name = "beonux-settings", lang = "Rust", icon = "beonux-ctl", text = "Find every setting of the desktop in one app." },
+  { name = "beonux-iso", lang = "Shell", icon = "bootloader", text = "See the earlier builder of a live USB key. beonux-core replaces it." },
 ]
 
 [[pillars]]
@@ -77,7 +77,7 @@ eyebrow = "LIVE USB · PREVIEW"
 headline = "Take the desktop for a spin."
 lede = ["Our target is a usable workspace in 60 seconds. Timing depends on your hardware.", "The installer opens in a terminal. Close it to explore the live session.", "Installing erases the selected drive. Test with a disposable disk first."]
 cta = "Read the live USB guide"
-url = "https://github.com/beonux/beonux-iso"
+url = "https://beonux.com/live-usb/"
 
 [[highlights]]
 topic = "YOUR APPS"
@@ -101,7 +101,7 @@ url = "https://github.com/beonux/beonux-upgrade"
 headline = ["Start with", "a closer look."]
 lede = "See the desktop, read the build notes and decide what to test."
 cta = "Explore Beonux"
-url = "https://github.com/beonux/beonux-iso"
+url = "https://beonux.com/"
 
 [[links]]
 label = "Website"
@@ -112,5 +112,5 @@ label = "Handbook"
 url = "https://github.com/beonux/beonux-wiki"
 
 [[links]]
-label = "Live USB guide"
-url = "https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md"
+label = "Try it from USB"
+url = "https://beonux.com/live-usb/"

@@ -20,13 +20,11 @@ ONLY_REPO=""
 ALL_REPOS=(
     beonux-core
     beonux-upgrade
-    beonux-iso
     beonux-recovery
     beonux-settings
     beonux-ai
     beonux-decisions
     beonux-fonts
-    beonux-calamares
     beonux-plymouth
     beonux-shell
     beonux-icons

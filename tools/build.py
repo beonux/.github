@@ -438,7 +438,7 @@ def build_preview_html(cfg: dict, alts: dict[str, str]) -> str:
         )
 
     blocks = [
-        f'<a href="{gh}/beonux-iso">{themed_picture("hero")}</a>',
+        f'<a href="{gh}/beonux-core">{themed_picture("hero")}</a>',
         f'<p class="nav">{nav}</p>',
         themed_picture("numbers"),
         themed_picture(f"section-{sh['key']}"),

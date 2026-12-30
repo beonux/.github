@@ -137,7 +137,7 @@ class TestObservabilityAndSupplyChain(unittest.TestCase):
         self.assertIn("--org-dir", help_res.stdout)
         dry_res = subprocess.run(["bash", str(script), "--dry-run"], capture_output=True, text=True, check=False)
         self.assertEqual(dry_res.returncode, 0, dry_res.stderr)
-        self.assertIn("Verified 16 beonux repository(ies)", dry_res.stdout)
+        self.assertIn("Verified 14 beonux repository(ies)", dry_res.stdout)
 
 
 if __name__ == "__main__":

@@ -22,13 +22,11 @@ Your windows sit in one row, and keep their width. Open the launcher, check your
 
 - [beonux-core](https://github.com/beonux/beonux-core) — Build the system that you start from a USB stick or install.
 - [beonux-recovery](https://github.com/beonux/beonux-recovery) — Inspect the EFI recovery tools for boot slots and Btrfs snapshots.
-- [beonux-calamares](https://github.com/beonux/beonux-calamares) — Find the configuration and themes for the graphical installer.
 - [beonux-plymouth](https://github.com/beonux/beonux-plymouth) — See the Beonux boot splash.
 - [beonux-upgrade](https://github.com/beonux/beonux-upgrade) — Check the installed version and review the next boot.
 - [beonux-decisions](https://github.com/beonux/beonux-decisions) — Read the rules for updates and rollback, and their proofs.
 - [beonux-ai](https://github.com/beonux/beonux-ai) — Meet the offline assistant, off until you turn it on.
 - [beonux-settings](https://github.com/beonux/beonux-settings) — Find every setting of the desktop in one app.
-- [beonux-iso](https://github.com/beonux/beonux-iso) — See the earlier builder of a live USB key. beonux-core replaces it.
 
 ### Desktop & Design
 

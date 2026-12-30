@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [0.0.1] - 2026-12-20
 
 - Initial `v0.0.1` release.
+- Take out the Lean proofs that were copied from another repository and proved nothing about this one.
 - Use smaller demo and desktop pictures. GitHub's image proxy refuses the full-size files.
 - Draw the plain mark on a card in the theme's ink, so it shows on a light background.
 - Follow standards v0.0.28. Diagrams say what they show, in light and dark, and a check keeps them so.

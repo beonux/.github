@@ -29,11 +29,7 @@ def faults(text):
 pin = Path(".standards-version").read_text(encoding="utf-8")
 if not re.fullmatch(r"v\d+\.\d+\.\d+\n[0-9a-f]{40}\n", pin):
     raise SystemExit(".standards-version needs a release and its commit")
-pages = [
-    page
-    for page in sorted(Path().rglob("*.md"))
-    if not any(part in SKIPPED or part.startswith(".") for part in page.parts[:-1])
-]
+pages = [page for page in sorted(Path().rglob("*.md")) if not any(part in SKIPPED or part.startswith(".") for part in page.parts[:-1])]
 found = [f"{page}: {fault}" for page in pages for fault in faults(page.read_text(encoding="utf-8"))]
 if found:
     raise SystemExit("\n".join(found))

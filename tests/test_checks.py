@@ -30,9 +30,7 @@ class TestChecks(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.copy = Path(folder.name)
-        listed = subprocess.check_output(
-            ["git", "ls-files", "-z"], cwd=ROOT, text=True
-        )
+        listed = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT, text=True)
         for name in filter(None, listed.split("\0")):
             source, target = ROOT / name, self.copy / name
             if source.is_file():
@@ -115,8 +113,11 @@ class TestChecks(unittest.TestCase):
         """A program that a test starts is measured, and one line that never runs is a fault."""
         for name, text in (
             ("tool", "#!/usr/bin/env python3\nimport sys\ndef more():\n    return 1\nprint(len(sys.argv))\n"),
-            ("tests/test_tool.py", "import subprocess, sys, unittest\nclass T(unittest.TestCase):\n"
-             "    def test_it(self):\n        subprocess.run([sys.executable, 'tool'], check=True)\n"),
+            (
+                "tests/test_tool.py",
+                "import subprocess, sys, unittest\nclass T(unittest.TestCase):\n"
+                "    def test_it(self):\n        subprocess.run([sys.executable, 'tool'], check=True)\n",
+            ),
         ):
             path = self.copy / "small" / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -125,7 +126,6 @@ class TestChecks(unittest.TestCase):
         subprocess.run(["git", "init", "-q", small], check=True)
         subprocess.run(["git", "-C", small, "add", "."], check=True)
         for floor, status in (("100", 1), ("70", 0)):
-            done = subprocess.run([sys.executable, str(ROOT / "scripts/coverage.py"), floor, small],
-                                  capture_output=True, text=True)
+            done = subprocess.run([sys.executable, str(ROOT / "scripts/coverage.py"), floor, small], capture_output=True, text=True)
             self.assertEqual(done.returncode, status, done.stderr)
             self.assertIn("tool: 1 of 4 lines never run: [4]", done.stdout)

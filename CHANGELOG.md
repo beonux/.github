@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Check the style and the format of the Python code in CI.
 - Initial `v0.0.1` release.
 - Keep every program within 500 lines and every function within 60, held by a test.
 - Every line of every Python program runs in a test, held by CI. The old check left out five programs, and 46% of the lines were run.

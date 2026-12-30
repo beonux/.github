@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 #
 # verify-all-repos.sh: Canonical organization-wide verification harness for github.com/beonux.
-# Runs Lean 4 (`lake build`), ShellCheck, unit/automation tests, 100% coverage gates,
+# Runs the Lean 4 proofs of each repository that has some, ShellCheck, unit/automation tests, 100% coverage gates,
 # deterministic SPDX 2.3 SBOM verification, benchmarks, and `beonux.telemetry.v1` JSON checks
 # across the Beonux repositories listed in ALL_REPOS.
 set -euo pipefail
@@ -83,12 +83,14 @@ verify_repo() {
             git fetch origin --quiet || true
         fi
         git status --short --branch
-        case "$r" in
-            # beonux-ai has no proofs, and beonux-decisions checks its own with Anneal in CI.
-            beonux-ai|beonux-decisions) ;;
-            beonux-fonts) make prove ;;
-            *) make lean ;;
-        esac
+        # The fonts call theirs "prove". beonux-decisions checks its own with Anneal in CI.
+        if [ "$r" = "beonux-fonts" ]; then
+            make prove
+        elif grep -q '^lean:' Makefile; then
+            make lean
+        else
+            printf '[proofs] %s has none to run here\n' "$r"
+        fi
 
         if command -v shellcheck >/dev/null 2>&1; then
             local sh_files

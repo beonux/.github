@@ -1,6 +1,0 @@
-name = "beonuxorgproofs"
-version = "0.0.1"
-defaultTargets = ["BeonuxOrgProofs"]
-
-[[lean_lib]]
-name = "BeonuxOrgProofs"

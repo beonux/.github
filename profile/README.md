@@ -4,9 +4,9 @@
 
 # Beonux OS
 
-Open a window beside the last one and find both where you left them. Beonux keeps system files read-only and gives you a writable home folder for your apps and documents.
+Beonux is a free Linux desktop, used in place of Windows or macOS. Keep everything you open side by side, and scroll to what you need.
 
-[Website](https://beonux.com/) · [Handbook](https://github.com/beonux/beonux-wiki) · [Live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md)
+[Website](https://beonux.com/) · [Handbook](https://github.com/beonux/beonux-wiki) · [Try it from USB](https://beonux.com/live-usb/)
 
 ## Desktop tour
 
@@ -20,10 +20,8 @@ Your windows sit in one row, and keep their width. Open the launcher, check your
 
 ### Core OS & Installer
 
-- [beonux-iso](https://github.com/beonux/beonux-iso) — Build a live session and inspect the guided installer.
-- [beonux-core](https://github.com/beonux/beonux-core) — Choose a CachyOS profile and inspect the protected /usr image.
+- [beonux-core](https://github.com/beonux/beonux-core) — Build the system that you start from a USB stick or install.
 - [beonux-recovery](https://github.com/beonux/beonux-recovery) — Inspect the EFI recovery tools for boot slots and Btrfs snapshots.
-- [beonux-calamares](https://github.com/beonux/beonux-calamares) — Find the configuration and themes for the graphical installer.
 - [beonux-plymouth](https://github.com/beonux/beonux-plymouth) — See the Beonux boot splash.
 - [beonux-upgrade](https://github.com/beonux/beonux-upgrade) — Check the installed version and review the next boot.
 - [beonux-decisions](https://github.com/beonux/beonux-decisions) — Read the rules for updates and rollback, and their proofs.

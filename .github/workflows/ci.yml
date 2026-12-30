@@ -24,5 +24,7 @@ jobs:
           persist-credentials: false
       - name: Check README structure and links
         run: python3 scripts/check-readme.py
-      - name: Run repository checks
-        run: make check
+      - name: Run the checks and the tests
+        run: make test
+      - name: Every line must run in a test, and no step may take long
+        run: make coverage bench

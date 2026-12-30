@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Comprehensive QA suite: 6-locale i18n, ClusterFuzzLite corpus replay, Lean 4, CI pinning & 100% docs."""
+"""Comprehensive QA suite: 6-locale i18n, ClusterFuzzLite corpus replay, CI pinning & 100% docs."""
 
 from __future__ import annotations
 
 import ast
 import glob
-import os
 import re
 import sys
 import unittest
@@ -20,9 +19,9 @@ import i18n_catalog  # noqa: E402
 
 
 class TestQualityAssurance(unittest.TestCase):
-    """Verify localization accuracy, fuzz invariants, Lean 4 proofs, CI pinning, and 100% docs."""
+    """Verify localization accuracy, fuzz invariants, CI pinning, and 100% docs."""
 
-    def test_six_locale_i18n_completeness_and_placeholder_parity(self):
+    def test_all_six_locales_have_every_message_and_placeholder(self):
         """Verify all 6 locales have non-empty translations with identical placeholders."""
         self.assertEqual(len(i18n_catalog.LOCALES), 6)
         self.assertEqual(i18n_catalog.resolve_locale(None), "en-GB")
@@ -42,7 +41,7 @@ class TestQualityAssurance(unittest.TestCase):
                 rendered = i18n_catalog.translate(loc, key, "0.0.1")
                 self.assertIn("0.0.1", rendered)
 
-    def test_manifest_validator_and_fuzz_corpus_replay(self):
+    def test_bad_file_lists_are_refused_and_saved_inputs_pass(self):
         """Verify SHA-256 manifest validator and replay every committed ClusterFuzzLite corpus seed."""
         valid = "a" * 64 + "  beonux_0.0.1.zst\n"
         self.assertEqual(i18n_catalog.validate_sha256_manifest(valid), [("a" * 64, "beonux_0.0.1.zst")])
@@ -60,22 +59,7 @@ class TestQualityAssurance(unittest.TestCase):
         self.assertTrue((ROOT / ".clusterfuzzlite/build.sh").is_file())
         self.assertTrue((ROOT / ".clusterfuzzlite/project.yaml").is_file())
 
-    def test_lean4_proofs_complete_and_sorry_free(self):
-        """Verify Lean 4 project structure, theorems, zero sorry/admit/axiom, and CI workflow."""
-        tc = (ROOT / "proofs/lean-toolchain").read_text(encoding="utf-8").strip()
-        self.assertRegex(tc, r"^leanprover/lean4:v\d+\.\d+\.\d+$")
-        lean_files = sorted(glob.glob(str(ROOT / "proofs/**/*.lean"), recursive=True))
-        self.assertGreaterEqual(len(lean_files), 4)
-        theorems = 0
-        for lf in lean_files:
-            src = Path(lf).read_text(encoding="utf-8")
-            self.assertNotRegex(src, r"\b(sorry|admit|axiom)\b", f"forbidden escape in {lf}")
-            theorems += len(re.findall(r"^\s*theorem\s+\w+", src, re.MULTILINE))
-        self.assertGreaterEqual(theorems, 8)
-        wf = (ROOT / ".github/workflows/lean.yml").read_text(encoding="utf-8")
-        self.assertIn("leanprover/lean-action@", wf)
-
-    def test_github_workflows_sha_pinned_and_codeql_present(self):
+    def test_every_workflow_action_is_pinned_to_a_commit(self):
         """Verify every GitHub Action in .github/workflows uses a 40-char commit SHA."""
         self.assertTrue((ROOT / ".github/workflows/codeql.yml").is_file())
         uses_re = re.compile(r"uses:\s+([^\s#]+)")
@@ -86,7 +70,7 @@ class TestQualityAssurance(unittest.TestCase):
             for m in uses_re.finditer(body):
                 self.assertRegex(m.group(1), sha_re, f"unpinned action {m.group(1)} in {wf}")
 
-    def test_python_100_percent_docstring_coverage(self):
+    def test_every_module_class_and_public_function_has_a_docstring(self):
         """Verify every module, class, and public function in scripts/, tests/, and fuzz/ has a docstring."""
         missing = []
         for folder in ("scripts", "tests", "fuzz"):

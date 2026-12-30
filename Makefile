@@ -4,7 +4,9 @@ build:
 	@python3 tools/build.py
 
 check: build
+	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-readme.py
+	@python3 scripts/check_names.py
 	@test -f profile/README.md
 	@test -f assets/hero-dark.svg
 	@test -f assets/hero-light.svg
@@ -19,15 +21,11 @@ bench:
 
 .PHONY: coverage
 coverage:
-	@bash scripts/coverage.sh
+	@python3 scripts/coverage.py
 
 .PHONY: test
 test: check
 	@python3 -m unittest discover -s tests -v
-
-.PHONY: lean
-lean:
-	@PATH="$$HOME/.elan/bin:$$PATH" bash -c 'cd proofs && lake build'
 
 .PHONY: telemetry
 telemetry:

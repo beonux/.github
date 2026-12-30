@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 #
 # verify-all-repos.sh: Canonical organization-wide verification harness for github.com/beonux.
-# Runs Lean 4 (`lake build`), ShellCheck, unit/automation tests, 100% coverage gates,
+# Runs the Lean 4 proofs of each repository that has some, ShellCheck, unit/automation tests, 100% coverage gates,
 # deterministic SPDX 2.3 SBOM verification, benchmarks, and `beonux.telemetry.v1` JSON checks
-# across all 13 Beonux organization repositories.
+# across the Beonux repositories listed in ALL_REPOS.
 set -euo pipefail
 
 export PATH="$HOME/.local/bin:$HOME/.elan/bin:$PATH"
@@ -18,12 +18,13 @@ SKIP_FETCH=0
 ONLY_REPO=""
 
 ALL_REPOS=(
-    beonux-src
+    beonux-core
     beonux-upgrade
-    beonux-iso
     beonux-recovery
     beonux-settings
-    beonux-calamares
+    beonux-ai
+    beonux-decisions
+    beonux-fonts
     beonux-plymouth
     beonux-shell
     beonux-icons
@@ -36,7 +37,7 @@ ALL_REPOS=(
 usage() {
     cat <<'EOF'
 Usage: verify-all-repos.sh [OPTIONS]
-  --org-dir DIR     Root directory containing the 13 cloned beonux repositories
+  --org-dir DIR     Root directory containing the cloned beonux repositories
   --repo NAME       Verify only the named repository
   --skip-fetch      Do not run `git fetch origin` (offline mode)
   --dry-run         Print planned verification commands without executing them
@@ -72,7 +73,7 @@ verify_repo() {
         return 1
     fi
     if [ "$DRY_RUN" -eq 1 ]; then
-        printf '[dry-run] cd %s && make lean && make test && make coverage && make sbom && make bench && make telemetry\n' "$repo_dir"
+        printf '[dry-run] cd %s && run its checks\n' "$repo_dir"
         return 0
     fi
 
@@ -82,7 +83,14 @@ verify_repo() {
             git fetch origin --quiet || true
         fi
         git status --short --branch
-        make lean
+        # The fonts call theirs "prove". beonux-decisions checks its own with Anneal in CI.
+        if [ "$r" = "beonux-fonts" ]; then
+            make prove
+        elif grep -q '^lean:' Makefile; then
+            make lean
+        else
+            printf '[proofs] %s has none to run here\n' "$r"
+        fi
 
         if command -v shellcheck >/dev/null 2>&1; then
             local sh_files
@@ -105,6 +113,9 @@ verify_repo() {
             bash scripts/coverage.sh
             make sbom-spdx
             make bench
+        elif [ "$r" = "beonux-decisions" ] || [ "$r" = "beonux-fonts" ]; then
+            make test
+            return 0
         else
             make test
             make coverage

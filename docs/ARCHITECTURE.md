@@ -3,30 +3,44 @@
 ## Overview
 
 `beonux/.github` provides the Organization profile, 36 Dusk/Porcelain SVG panels, shared community health policies, and org-wide verification runner.
-Every build, test, formal proof, and supply-chain verification step executes
+Every build, test and supply-chain verification step executes
 deterministically with zero unapproved third-party dependencies.
 
 ## System Boundaries
 
 ```mermaid
-flowchart TD
-    SRC["Repository Sources & Configs"] --> TEST["Unit & Automation Tests (100% Coverage Gate)"]
-    SRC --> LEAN["Lean 4 Kernel Proofs (proofs/)"]
-    SRC --> FUZZ["ClusterFuzzLite Fuzzers (fuzz/)"]
-    SRC --> SBOM["SPDX 2.3 SBOM & SHA-256 Manifest"]
-    TEST --> TELE["beonux.telemetry.v1 JSON"]
-    LEAN --> TELE
-    FUZZ --> TELE
-    SBOM --> TELE
-    TELE --> CI["SHA-Pinned CI, CodeQL & OpenSSF Scorecard"]
+%%{init: {"flowchart": {"nodeSpacing": 48, "rankSpacing": 76}}}%%
+flowchart TB
+    SRC["<b>Sources</b><br/>Code and configuration"]:::ingress
+    TEST["<b>Tests and fuzzing</b><br/>tests/ and fuzz/"]:::security
+    LIST["<b>Contents list</b><br/>The SBOM"]:::security
+    REPORT["<b>Report</b><br/>beonux.telemetry.v1 JSON"]:::storage
+    CI["<b>CI</b><br/>Pinned actions and CodeQL"]:::control
+    SRC --> TEST
+    SRC --> LIST
+    TEST --> REPORT
+    LIST --> REPORT
+    REPORT --> CI
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
+    classDef storage fill:#EEF2F6,stroke:#334155,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. What checks a change - tests, fuzzing and the list of contents each
+report their result, and CI runs them for every change.
+
+**Legend:** blue is what goes in, green is a check, grey is what is kept, amber
+is what runs the checks. A solid line shows the order.
+
+**Terms & units:** CI: continuous integration, the checks GitHub runs. CodeQL:
+GitHub's code scanner. Fuzzing: running code on made-up input to find faults.
+JSON: a text format for data. SBOM: software bill of materials, the list of
+contents. SHA-256: a fingerprint of 256 bits.
 
 ## Core Components
 
 - **Domain Boundary:** Organization-wide GitHub community defaults, profile assets, and cross-repository verification orchestration.
-- **Formal Specification (`proofs/BeonuxOrgProofs`):** Lean 4.37.1 proofs
-  verifying version monotonicity, 6-locale i18n totality, domain invariants,
-  and formal security properties (`Security.lean`) with zero `sorry`/`admit`/`axiom`.
 - **Fuzzing (`fuzz/`):** ClusterFuzzLite targets with deterministic seed corpora
   for continuous PR and batch fuzzing.
 - **Localization (`scripts/i18n_catalog.py` or `src/i18n.rs`):** Zero-dependency
@@ -44,5 +58,5 @@ flowchart TD
    mutating persistent state.
 3. **Zero Listening Ports:** No runtime component opens an unauthenticated
    network listener.
-4. **100% Verification Discipline:** Automated tests, formal proofs, fuzzing,
+4. **100% Verification Discipline:** Automated tests, fuzzing,
    linting, and benchmarks run as blocking CI gates.

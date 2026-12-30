@@ -2,12 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
-
-- Load the profile drawings from cloudcdn.pro, which keeps the last good copy when GitHub's file server fails.
-- Use smaller demo and desktop pictures. GitHub's image proxy refuses the full-size files.
-- Draw the beonux-src icon in the theme's ink, so it shows on a light background.
-
 ## [0.0.1] - 2026-12-20
 
 - Initial `v0.0.1` release.
+- Keep every program within 500 lines and every function within 60, held by a test.
+- Every line of every Python program runs in a test, held by CI. The old check left out five programs, and 46% of the lines were run.
+- Take out the Lean proofs that were copied from another repository and proved nothing about this one.
+- Use smaller demo and desktop pictures. GitHub's image proxy refuses the full-size files.
+- Draw the plain mark on a card in the theme's ink, so it shows on a light background.
+- Follow standards v0.0.28. Diagrams say what they show, in light and dark, and a check keeps them so.
+- Lighten Periwinkle, the accent on dark surfaces, from `#9CA2FF` to `#ACB2FF`.
+- Name every test after what is true when it passes, and check the names of tests and functions in `make check`.

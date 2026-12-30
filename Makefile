@@ -21,7 +21,7 @@ bench:
 
 .PHONY: coverage
 coverage:
-	@bash scripts/coverage.sh
+	@python3 scripts/coverage.py
 
 .PHONY: test
 test: check

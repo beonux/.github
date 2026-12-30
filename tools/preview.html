@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beonux · GitHub Organization Profile Preview</title>
+<style>
+  :root{--bg:#ffffff;--fg:#0D0D18;--mute:#52546A;--rule:#D6D8E4;--chip:#F3F4F8;--accent:#4349C8;--sel:#0D0D18;--selfg:#F3F4F8;--wall:url('assets/wallpaper-light.jpg')}
+  @media (prefers-color-scheme: dark){:root{--bg:#0D1117;--fg:#F3F4F8;--mute:#A4A6BE;--rule:#2A2B40;--chip:#161626;--accent:#ACB2FF;--sel:#F3F4F8;--selfg:#0D0D18;--wall:url('assets/wallpaper-dark.jpg')}}
+  body.force-light{--bg:#ffffff;--fg:#0D0D18;--mute:#52546A;--rule:#D6D8E4;--chip:#F3F4F8;--accent:#4349C8;--sel:#0D0D18;--selfg:#F3F4F8;--wall:url('assets/wallpaper-light.jpg')}
+  body.force-dark{--bg:#0D1117;--fg:#F3F4F8;--mute:#A4A6BE;--rule:#2A2B40;--chip:#161626;--accent:#ACB2FF;--sel:#F3F4F8;--selfg:#0D0D18;--wall:url('assets/wallpaper-dark.jpg')}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 @FONT@;transition:background .2s;position:relative}
+  body::before{content:"";position:fixed;inset:0;background-image:var(--wall);background-size:cover;background-position:center;opacity:.14;pointer-events:none;z-index:-1}
+  .bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+  .bar-in{max-width:1012px;margin:0 auto;padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .bar-title{font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px}
+  .bar-title img{width:24px;height:24px;border-radius:6px}
+  .seg{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px;margin-left:auto}
+  .seg button{border:0;background:none;color:var(--fg);font:inherit;font-size:13px;padding:5px 14px;border-radius:999px;cursor:pointer}
+  .seg button[aria-pressed=true]{background:var(--sel);color:var(--selfg)}
+  main{max-width:1012px;margin:0 auto;padding:28px 24px 64px;display:grid;gap:18px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .pic{display:block}
+  .pic img{width:100%;height:auto;display:block}
+  .pic .only-light,.pic .only-dark,.pic .sys{display:none}
+  body.mode-system .pic .sys{display:block}
+  body.mode-light .pic .only-light{display:block}
+  body.mode-dark .pic .only-dark{display:block}
+  .media-frame{display:block;overflow:hidden;border-radius:16px;border:1px solid var(--rule)}
+  .media-frame img{width:100%;height:auto;display:block}
+  .nav{text-align:center;margin:2px 0 6px;font-size:14px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .card-link{display:block}
+  .more{text-align:right;margin:0 0 8px;font-size:14px}
+  .foot{text-align:center;color:var(--mute);font-size:12px;margin-top:8px}
+  @media (max-width:720px){.grid-2,.grid-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="mode-system">
+<div class="bar"><div class="bar-in">
+  <div class="bar-title"><img src="assets/beonux-org-avatar.png" alt="Beonux avatar"><span>beonux / .github — Local Profile Preview</span></div>
+  <div class="seg" role="group" aria-label="Theme">
+    <button data-mode="system" aria-pressed="true">System</button>
+    <button data-mode="light" aria-pressed="false">Light</button>
+    <button data-mode="dark" aria-pressed="false">Dark</button>
+  </div>
+</div></div>
+<main>
+@BLOCKS@
+</main>
+<script>
+const btns = document.querySelectorAll('.seg button');
+function setMode(m) {
+  document.body.className = 'mode-' + m + (m === 'light' ? ' force-light' : m === 'dark' ? ' force-dark' : '');
+  btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+}
+btns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+</script>
+</body>
+</html>

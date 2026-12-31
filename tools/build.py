@@ -19,6 +19,8 @@ PROFILE_DIR = ROOT / "profile"
 
 W = 1280
 FONT_SANS = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+# How strong the light under the last panel is. With more, its small text falls under 7 to 1.
+FINALE_GLOW = 0.08
 FONT_SERIF = 'Georgia, "Newsreader", "Times New Roman", serif'
 
 THEMES = {
@@ -29,14 +31,12 @@ THEMES = {
         "tile": "#F3F4F8",
         "rule": "#D6D8E4",
         "ink": "#0D0D18",
-        "mute": "#52546A",
-        "accent": "#4349C8",
+        "mute": "#4A4D60",
+        "accent": "#3E429A",
         "glow": "#7C83FF",
         "glow2": "#ACB2FF",
         "deep": "#0D0D18",
         "deep_ink": "#F3F4F8",
-        "deep_mute": "#A4A6BE",
-        "deep_accent": "#ACB2FF",
         "wall": "light",
         "deep_wall": "dark",
     },
@@ -53,8 +53,6 @@ THEMES = {
         "glow2": "#4349C8",
         "deep": "#F3F4F8",
         "deep_ink": "#0D0D18",
-        "deep_mute": "#52546A",
-        "deep_accent": "#4349C8",
         "wall": "dark",
         "deep_wall": "light",
     },
@@ -261,13 +259,14 @@ def draw_spotlight(t: dict, sp: dict) -> Doc:
     # Plain Beonux 'b' mark (no circle)
     _plain_logo(doc, t["deep_ink"], 1070, 235, 180)
 
-    doc.text(88, 108, sp["eyebrow"], 16, t["deep_accent"], weight=600, tracking=0.14, upper=True)
+    # Over a picture only the ink keeps 7 to 1.
+    doc.text(88, 108, sp["eyebrow"], 16, t["deep_ink"], weight=600, tracking=0.14, upper=True)
     for n, line in enumerate(head):
         doc.text(86, 180 + n * 66, line, 60, t["deep_ink"], weight=500, serif=True, tracking=-0.015)
     y = 180 + len(head) * 66 + 20
     for n, line in enumerate(sp["lede"]):
-        doc.text(88, y + n * 32, line, 21, t["deep_mute"], weight=400)
-    doc.text(88, y + len(sp["lede"]) * 32 + 40, f"{sp['cta']} ›", 21, t["deep_accent"], weight=600)
+        doc.text(88, y + n * 32, line, 21, t["deep_ink"], weight=400)
+    doc.text(88, y + len(sp["lede"]) * 32 + 40, f"{sp['cta']} ›", 21, t["deep_ink"], weight=600)
     return doc
 
 
@@ -285,7 +284,7 @@ def draw_highlight(t: dict, item: dict) -> Doc:
 def draw_finale(t: dict, fin: dict) -> Doc:
     doc = Doc(W, 380, f"{' '.join(fin['headline'])} {fin['lede']} {fin['cta']}.")
     _panel(doc, t["panel"])
-    _glow(doc, "f", t["glow"], W / 2, 380, 560, 0.22)
+    _glow(doc, "f", t["glow"], W / 2, 380, 560, FINALE_GLOW)
     for n, line in enumerate(fin["headline"]):
         doc.text(W / 2, 132 + n * 72, line, 64, t["ink"], weight=700, anchor="middle", tracking=-0.03)
     doc.text(W / 2, 270, fin["lede"], 22, t["mute"], weight=400, anchor="middle")

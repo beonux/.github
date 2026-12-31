@@ -6,18 +6,29 @@ Nothing on this list reaches a reader, or a computer that runs Beonux. It helps 
 
 ## Packages
 
-The lock files hold 1 package. `dependency-baseline.json` keeps that number and `make check` holds it. It may only get smaller, and a new package needs the owner's yes by name.
+The lock files hold 13 packages. `dependency-baseline.json` keeps that number and `make check` holds it. It may only get smaller, and a new package needs the owner's yes by name.
 
 | Package | Where it is fixed | Why it is here |
 | --- | --- | --- |
 | `ruff` | `.github/ruff.txt` | Checks our Python code in CI. Approved by the owner on 28 December 2026. |
+| `reuse` | `.github/reuse.txt` | Checks in CI that every file names its licence. Approved by the owner by name; the list with its checksums on 31 December 2026. |
+| `chardet` | `.github/reuse.txt` | Tells `reuse` in which letters a file is written. Approved by the owner by name. |
+| `attrs` | `.github/reuse.txt` | Holds the settings of `reuse`. |
+| `boolean.py` | `.github/reuse.txt` | Reads “and” and “or” in the name of a licence, for `license-expression`. |
+| `charset-normalizer` | `.github/reuse.txt` | `reuse` can use it in place of `chardet`; fixed so that no other version comes in. |
+| `click` | `.github/reuse.txt` | Reads the options of `reuse`. |
+| `jinja2` | `.github/reuse.txt` | Writes the reports of `reuse`. |
+| `license-expression` | `.github/reuse.txt` | Reads names such as `MIT OR Apache-2.0`. |
+| `markupsafe` | `.github/reuse.txt` | Needed by `jinja2`. |
+| `python-debian` | `.github/reuse.txt` | Reads the older form of a licence list. |
+| `python-magic` | `.github/reuse.txt` | Tells text from pictures. |
+| `tomlkit` | `.github/reuse.txt` | Reads `REUSE.toml`. |
 
 ## Programs
 
 | Program | Why it is here |
 | --- | --- |
 | ruff | Checks the style and complexity of the Python code. Needs no other package. |
-| reuse, chardet | Check in CI that every file names its licence. Approved by the owner by name. |
 
 Python itself comes with its standard library, and our programs use nothing else.
 

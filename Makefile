@@ -7,6 +7,9 @@ check: build
 	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-readme.py
 	@python3 scripts/check_names.py
+	@python3 -I scripts/check_links.py
+	@python3 -I scripts/check_versions.py
+	@python3 -I scripts/check_dependencies.py
 	@test -f profile/README.md
 	@test -f assets/hero-dark.svg
 	@test -f assets/hero-light.svg

@@ -241,6 +241,9 @@ Use [.github security policy](SECURITY.md) for vulnerability reports. Keep sensi
 - [Press and review materials](https://github.com/beonux/beonux-press/tree/main)
 - [Desktop tour and full-size screenshots](https://github.com/beonux/beonux-shell/tree/main#see-it-in-action)
 - [Beonux organisation](https://github.com/beonux)
+- [What comes from other people](docs/DEPENDENCIES.md)
+- [Check who signed it](docs/VERIFYING.md)
+- [Decisions](docs/adr/README.md)
 
 ---
 

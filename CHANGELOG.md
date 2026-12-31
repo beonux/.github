@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
+- Check every link in the Markdown files in `make check`.
+- Show how to check who signed the work, with the public keys in `KEYS.asc`.
 - Check the style and the format of the Python code in CI.
 - Initial `v0.0.1` release.
 - Keep every program within 500 lines and every function within 60, held by a test.

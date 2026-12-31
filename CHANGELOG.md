@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Take out 56 drawn panels, their pictures and the preview. No page showed them, and some of their sentences were no longer true.
 - List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
 - Check every link in the Markdown files in `make check`.
 - Show how to check who signed the work, with the public keys in `KEYS.asc`.

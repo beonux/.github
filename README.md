@@ -81,10 +81,9 @@ Viewing the tour needs only a browser. To regenerate the profile locally, instal
 
 ```sh
 make check
-python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local preview](http://127.0.0.1:8000/preview.html) and switch your system appearance. Press Ctrl+C to stop the server.
+This writes the [profile page](profile/README.md) again and checks every link, name and number in the repository.
 
 ---
 
@@ -201,7 +200,7 @@ When you connect to a compatible server, the SSH client prefers `mlkem768x25519-
 
 ## Configuration
 
-Edit [profile.toml](profile.toml) for the organisation profile. [The generator](tools/build.py) produces the profile, adaptive artwork and local preview. This root README is the contributor guide.
+Edit [profile.toml](profile.toml) for the organisation profile. [The generator](tools/build.py) writes the profile page from it. This root README is the contributor guide.
 
 ---
 
@@ -229,7 +228,7 @@ Run `make check` twice and inspect `git diff`. A second build should leave the s
 
 ## Security
 
-The preview server binds to your own computer. Keep private files outside the served directory.
+The checks run on your own computer. They read the files of this repository and send nothing.
 
 Use [.github security policy](SECURITY.md) for vulnerability reports. Keep sensitive findings out of public issues.
 

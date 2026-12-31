@@ -42,4 +42,4 @@ Your windows sit in one row, and keep their width. Open the launcher, check your
 - [beonux-i18n](https://github.com/beonux/beonux-i18n) — Help Beonux speak your language.
 - [beonux.github.io](https://github.com/beonux/beonux.github.io) — Explore the website and see how the desktop works.
 - [beonux-wiki](https://github.com/beonux/beonux-wiki) — Read the handbook, from the first boot to troubleshooting.
-- [.github](https://github.com/beonux/.github) — Edit this profile and preview both colour schemes.
+- [.github](https://github.com/beonux/.github) — Edit this profile.

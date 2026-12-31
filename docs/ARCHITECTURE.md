@@ -2,7 +2,7 @@
 
 ## Overview
 
-`beonux/.github` provides the Organization profile, 36 Dusk/Porcelain SVG panels, shared community health policies, and org-wide verification runner.
+`beonux/.github` provides the Organization profile, shared community health policies, and org-wide verification runner.
 Every build, test and supply-chain verification step executes
 deterministically with zero unapproved third-party dependencies.
 
@@ -40,7 +40,7 @@ contents. SHA-256: a fingerprint of 256 bits.
 
 ## Core Components
 
-- **Domain Boundary:** Organization-wide GitHub community defaults, profile assets, and cross-repository verification orchestration.
+- **Domain Boundary:** Organization-wide GitHub community defaults, the profile page, and cross-repository verification orchestration.
 - **Fuzzing (`fuzz/`):** ClusterFuzzLite targets with deterministic seed corpora
   for continuous PR and batch fuzzing.
 - **Localization (`scripts/i18n_catalog.py` or `src/i18n.rs`):** Zero-dependency

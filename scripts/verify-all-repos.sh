@@ -31,6 +31,22 @@ ALL_REPOS=(
     beonux.github.io
     beonux-wiki
     beonux-press
+    beonux-calculator
+    beonux-calendar
+    beonux-clock
+    beonux-common
+    beonux-i18n
+    beonux-inventory
+    beonux-mac
+    beonux-makiniri
+    beonux-music
+    beonux-passkey
+    beonux-preview
+    beonux-qr
+    beonux-terminal
+    beonux-typography
+    beonux-video
+    beonux-wallpapers
     .github
 )
 
@@ -83,11 +99,13 @@ verify_repo() {
             git fetch origin --quiet || true
         fi
         git status --short --branch
-        # The fonts call theirs "prove". beonux-decisions checks its own with Anneal in CI.
-        if [ "$r" = "beonux-fonts" ]; then
+        # The fonts and their website call theirs "prove". beonux-decisions checks its own with Anneal in CI.
+        if [ "$r" = "beonux-fonts" ] || [ "$r" = "beonux-typography" ]; then
             make prove
         elif grep -q '^lean:' Makefile; then
             make lean
+        elif grep -q '^proofs:' Makefile; then
+            make proofs
         else
             printf '[proofs] %s has none to run here\n' "$r"
         fi
@@ -104,25 +122,17 @@ verify_repo() {
         if [ "$r" = "beonux-shell" ]; then
             python3 scripts/check-readme.py
             python3 -m unittest discover -s tests -v
-            make coverage
-            make sbom
-            make bench
-        elif [ "$r" = "beonux-icons" ]; then
-            make lint
-            make test
-            bash scripts/coverage.sh
-            make sbom-spdx
-            make bench
-        elif [ "$r" = "beonux-decisions" ] || [ "$r" = "beonux-fonts" ]; then
-            make test
-            return 0
-        else
-            make test
-            make coverage
-            make sbom
-            make bench
         fi
-        make telemetry
+        # Every repository has a check. What else it has differs, and what it lacks is said.
+        local target
+        make check
+        for target in lint test coverage sbom sbom-spdx bench telemetry; do
+            if grep -q "^${target}:" Makefile; then
+                make "$target"
+            else
+                printf '[targets] %s has no make %s\n' "$r" "$target"
+            fi
+        done
     )
 }
 

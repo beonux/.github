@@ -16,6 +16,9 @@ repos = [
   { name = "beonux-decisions", text = "Read the rules for updates and rollback, and their proofs." },
   { name = "beonux-ai", text = "Meet the offline assistant, off until you turn it on." },
   { name = "beonux-settings", text = "Find every setting of the desktop in one app." },
+  { name = "beonux-passkey", text = "Passkeys kept on the computer. In preparation." },
+  { name = "beonux-inventory", text = "Search everything that Beonux is made of." },
+  { name = "beonux-mac", text = "A Mac app that puts Beonux beside macOS. In preparation." },
 ]
 
 [[pillars]]
@@ -26,6 +29,21 @@ repos = [
   { name = "beonux-icons", text = "Find the same symbols in Dusk and Porcelain." },
   { name = "beonux-wallpapers", text = "Take a wallpaper, in light and dark, and use it as you like." },
   { name = "beonux-fonts", text = "Get Beonux Sans, its terminal cut and the language fonts." },
+  { name = "beonux-typography", text = "How Beonux uses type, as a website in English and French." },
+]
+
+[[pillars]]
+eyebrow = "Apps"
+repos = [
+  { name = "beonux-preview", text = "Pictures and PDF files. In preparation." },
+  { name = "beonux-video", text = "Video Player. In preparation." },
+  { name = "beonux-music", text = "Audio Player. In preparation." },
+  { name = "beonux-terminal", text = "Terminal, for people who type commands. In preparation." },
+  { name = "beonux-calculator", text = "Calculator, with exact fractions, units and a list of sums. In preparation." },
+  { name = "beonux-calendar", text = "Calendar, kept in one file on the computer. In preparation." },
+  { name = "beonux-clock", text = "Clock: world times, alarms, a stopwatch and timers. In preparation." },
+  { name = "beonux-common", text = "The code that the Beonux apps share. In preparation." },
+  { name = "beonux-qr", text = "QR codes, as a Rust library." },
 ]
 
 [[pillars]]

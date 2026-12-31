@@ -17,7 +17,7 @@
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/.github"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/.github?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="https://www.bestpractices.dev/projects/19081"><img src="https://img.shields.io/cii/percentage/19081?style=for-the-badge&amp;label=OpenSSF%20Best%20Practices&amp;logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg?style=for-the-badge" alt="License: MIT OR Apache-2.0" height="28" /></a>
-  <a href="#requirements"><img src="https://img.shields.io/badge/Python%203.11%2B-93450a.svg?style=for-the-badge&amp;logo=linux" alt="Python 3.11+" height="28" /></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/Python%203.12%2B-93450a.svg?style=for-the-badge&amp;logo=linux" alt="Python 3.12+" height="28" /></a>
 </p>
 
 <p align="center">
@@ -73,7 +73,7 @@ cd beonux-profile
 
 ## Requirements
 
-Viewing the tour needs only a browser. To regenerate the profile locally, install Git, Make and Python 3.11 or later.
+Viewing the tour needs only a browser. To regenerate the profile locally, install Git, Make and Python 3.12 or later.
 
 ---
 
@@ -229,6 +229,8 @@ Run `make check` twice and inspect `git diff`. A second build should leave the s
 ## Security
 
 The checks run on your own computer. They read the files of this repository and send nothing.
+
+Two fuzz targets send made-up checksum lists, languages and telemetry records to our scripts on each pull request, with ClusterFuzzLite. Their first inputs are in `fuzz/corpus/`, and `make test` plays them again.
 
 Use [.github security policy](SECURITY.md) for vulnerability reports. Keep sensitive findings out of public issues.
 

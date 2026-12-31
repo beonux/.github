@@ -17,6 +17,7 @@ The lock files hold 1 package. `dependency-baseline.json` keeps that number and 
 | Program | Why it is here |
 | --- | --- |
 | ruff | Checks the style and complexity of the Python code. Needs no other package. |
+| reuse, chardet | Check in CI that every file names its licence. Approved by the owner by name. |
 
 Python itself comes with its standard library, and our programs use nothing else.
 

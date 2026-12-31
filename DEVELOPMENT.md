@@ -1,6 +1,6 @@
 # Development (beonux-.github)
 
-Run `make check` locally to reproduce the CI gate.
+Run `make test coverage bench` before pushing. CI runs the same, and `ruff check .` with `ruff format --check .`. `make check` is the first part of `make test`, for a quick look.
 
 See `AGENTS.md` for repository rules and versioning (`0.0.1` increments).
 

@@ -43,7 +43,7 @@ contents. SHA-256: a fingerprint of 256 bits.
 - **Domain Boundary:** Organization-wide GitHub community defaults, the profile page, and cross-repository verification orchestration.
 - **Fuzzing (`fuzz/`):** ClusterFuzzLite targets with deterministic seed corpora
   for continuous PR and batch fuzzing.
-- **Localization (`scripts/i18n_catalog.py` or `src/i18n.rs`):** Zero-dependency
+- **Localization (`scripts/i18n_catalog.py`):** Zero-dependency
   6-locale catalog (`en-GB` default, `en-US`, `fr-FR`, `de-DE`, `es-ES`, `ja-JP`)
   with verified placeholder parity.
 - **Supply Chain & Observability (`scripts/sbom.py`, `scripts/observability.py`):**

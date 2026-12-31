@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.0.1] - 2026-12-20
+## [0.0.1] - unreleased
 
 ### Highlights
 
@@ -11,6 +11,8 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Name every repository on the profile, 13 more than before, and compare the profile, the README and the script that verifies them all in `make test`.
+- Read every command on every page of the documentation in `make check`, not only on four pages, and hold the licence of every file in CI.
 - Take out 56 drawn panels, their pictures and the preview. No page showed them, and some of their sentences were no longer true.
 - List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
 - Check every link in the Markdown files in `make check`.

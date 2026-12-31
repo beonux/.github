@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+### Highlights
+
+* **One page for all of Beonux**: every repository with one sentence and a link, in one place.
+* **Checks that anyone can repeat**: `make check` follows every link and compares every name and number in the repository.
+
+### Changes
+
 - Take out 56 drawn panels, their pictures and the preview. No page showed them, and some of their sentences were no longer true.
 - List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
 - Check every link in the Markdown files in `make check`.

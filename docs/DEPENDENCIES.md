@@ -26,7 +26,10 @@ Each one is fixed to a commit, and Dependabot proposes newer ones.
 
 | Action | Why it is here |
 | --- | --- |
+| `actions/attest-build-provenance` | Signs who built the files of a release. |
 | `actions/checkout` | Brings the code of the commit into the job. |
+| `actions/download-artifact` | Hands the files of a release to the next job. |
+| `actions/upload-artifact` | Keeps the files of a rehearsal for a week. |
 | `github/codeql-action/analyze` | Ends that search and reports. |
 | `github/codeql-action/init` | Starts the search for faults in the code. |
 | `github/codeql-action/upload-sarif` | Shows the findings of the fuzzers and of Scorecard on GitHub. |
@@ -37,3 +40,7 @@ Each one is fixed to a commit, and Dependabot proposes newer ones.
 ## For fuzzing only
 
 The fuzzers run on the Python image of OSS-Fuzz, fixed by its digest, with Atheris. Both are approved for every repository of the owner.
+
+## For the container only
+
+`.devcontainer/` starts from the official image `ubuntu:26.04`, held by its checksum. The owner approved it on 30 December 2026. It adds `ca-certificates`, `git`, `make`, `python3` from Ubuntu. Nothing of it is in a release.

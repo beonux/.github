@@ -1,0 +1,4 @@
+# What scripts/release.py makes. The result comes from `make` in the packed source.
+name = ".github"
+files = "beonux-github"
+make = ["build"]

@@ -10,4 +10,4 @@ Edit [profile.toml](../profile.toml) for the organisation profile. [The generato
 
 - [Organisation profile](../profile/README.md)
 - [Source of the text](../profile.toml)
-- [Press and review materials](https://github.com/beonux/beonux-press/tree/feat/v0.0.1)
+- [Press and review materials](https://github.com/beonux/beonux-press)

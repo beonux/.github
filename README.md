@@ -230,7 +230,7 @@ Run `make check` twice and inspect `git diff`. A second build should leave the s
 
 The checks run on your own computer. They read the files of this repository and send nothing.
 
-Two fuzz targets send made-up checksum lists, languages and telemetry records to our scripts on each pull request, with ClusterFuzzLite. Their first inputs are in `fuzz/corpus/`, and `make test` plays them again.
+Three fuzz targets send made-up checksum lists, languages, reports, pages and code to our scripts on each pull request, with ClusterFuzzLite. Their first inputs are in `fuzz/corpus/`, and `make test` plays them again.
 
 Use [.github security policy](SECURITY.md) for vulnerability reports. Keep sensitive findings out of public issues.
 

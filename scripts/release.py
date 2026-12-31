@@ -97,11 +97,11 @@ def rehearse() -> str:
         for turn in turns:
             files(turn)
             texts.append(notes(turn))
-        both = [{path.name: path.read_bytes() for path in turn.iterdir()} for turn in turns]
-    differ = [name for name in sorted({*both[0], *both[1]}) if both[0].get(name) != both[1].get(name)]
+        sums = [(turn / "SHA256SUMS").read_text(encoding="utf-8").splitlines() for turn in turns]
+        sizes = "\n".join(f"{path.stat().st_size / 1e6:8.2f} MB  {path.name}" for path in sorted(turns[0].iterdir()))
+    differ = sorted({line.split("  ")[1] for line in {*sums[0]} ^ {*sums[1]}})
     if differ or texts[0] != texts[1]:
         raise SystemExit("release: not the same twice: " + ", ".join(differ or ["the notes"]))
-    sizes = "\n".join(f"{len(content) / 1e6:8.2f} MB  {name}" for name, content in sorted(both[0].items()))
     return f"{texts[0]}\n{sizes}\nrelease: made twice from the packed source, and the same."
 
 

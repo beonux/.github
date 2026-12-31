@@ -2,8 +2,7 @@
 
 ## Scope and Trust Boundaries
 
-This document defines the STRIDE threat model for `beonux/.github`.
-Primary security risks in scope: Supply-chain policy drift, unpinned workflow templates, and unsafe SVG profile assets.
+The profile of the organization is one page of text, and the shared rules are files for people. Neither runs anywhere. So the question is whether a reader finds the right repository, and whether the checks can be trusted.
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 48, "rankSpacing": 76}}}%%
@@ -33,16 +32,20 @@ line is a check from outside.
 **Terms & units:** CI: continuous integration, the checks GitHub runs. Pinned: fixed
 to one exact version by its commit.
 
-## STRIDE Analysis and Control Traceability
+## What could go wrong, and what stops it
 
-| Category | Threat Scenario | Mitigation Control | Verification Evidence |
-| :--- | :--- | :--- | :--- |
-| **Spoofing** | Forged upstream commits, tags, or CI actions | 40-char SHA-pinned workflows, GPG-signed commits (`-s -S`), explicit `permissions` | `scripts/observability.py`, `tests/test_quality_assurance.py` |
-| **Tampering** | Corrupted artifacts, path traversal, or silent drift | SHA-256 verification, SPDX 2.3 SBOM, REUSE 3.3 metadata, strict relative path validation | `scripts/sbom.py`, `scripts/i18n_catalog.py` (`validate_sha256_manifest`) and its tests |
-| **Repudiation** | Unattributed changes or unverifiable build state | Signed git history, deterministic `beonux.telemetry.v1` JSON snapshots | `make telemetry`, `git log --show-signature` |
-| **Information Disclosure** | Secret leaks, unintended network exposure, active SVG/XSS | Zero listening ports, least-privilege workflow tokens, inert asset validation | CodeQL, `permissions` in each workflow |
-| **Denial of Service** | Malformed inputs crashing parsers or exhausting resources | Bounded parsing, ClusterFuzzLite continuous fuzzing, benchmark regression suites | `fuzz/`, `.github/workflows/cflite-*.yml`, `make bench` |
-| **Elevation of Privilege** | Unsafe shell expansion, unsafe memory, or broken rollback | `shellcheck` 0 warnings, `#![forbid(unsafe_code)]` (Rust), atomic A/B rollback | `make test` |
+| What could happen | What stops it | Where to see it |
+| :--- | :--- | :--- |
+| The page sends a reader to a wrong repository | `make check` writes the page from one file again, and follows every link | `tools/build.py`, `scripts/check_links.py` |
+| A tool of the build is replaced | Each action and each package is fixed to a commit or a checksum, and their number may only get smaller | `docs/DEPENDENCIES.md` |
+| Someone changes our work under our name | Every commit is signed, and the public keys are in the repository | [Check who signed it](VERIFYING.md) |
+| A job of GitHub does more than it has to | Each job names its rights, and reads only unless it says why | `.github/workflows/` |
+| The files of a release are not those of the source | They are made twice from the packed source and compared, and GitHub signs who built them | `scripts/release.py` |
+| A broken file stops our programs | Fuzzers try random input, and each input that once failed runs in the tests | `fuzz/` |
+
+## What this does not cover
+
+GitHub shows the page. What GitHub itself does with it, we cannot check. We have not asked anybody from outside to test this repository.
 
 ## Vulnerability Disclosure
 

@@ -44,5 +44,4 @@ verifies double-run byte identity via `--verify`.
 2. **Supply-Chain Alert:** Rotate credentials if needed, audit workflow SHAs
    via `python3 scripts/observability.py`, regenerate and compare SPDX SBOM
    digests via `python3 scripts/sbom.py --verify`.
-3. **Runtime / Boot Regression (OS Components):** Rely on automatic A/B
-   rollback to the last known-good verified slot and inspect health telemetry.
+3. **Wrong text on the profile:** Correct `profile.toml`, run `make test`, and push. GitHub shows the page of the default branch at once.

@@ -148,9 +148,9 @@ class TestCycloneDx(unittest.TestCase):
             out, told = io.StringIO(), io.StringIO()
             called = mock.patch.object(sys, "argv", ["cyclonedx.py", *words])
             given = mock.patch.object(sys, "stdin", io.StringIO(json.dumps(CRATES)))
-            with called, given, contextlib.redirect_stdout(out), contextlib.redirect_stderr(told):
-                with self.assertRaises(SystemExit) as end:
-                    runpy.run_path(str(SCRIPT), run_name="__main__")
+            ended = self.assertRaises(SystemExit)
+            with called, given, contextlib.redirect_stdout(out), contextlib.redirect_stderr(told), ended as end:
+                runpy.run_path(str(SCRIPT), run_name="__main__")
             self.assertEqual(end.exception.code, code)
             self.assertEqual(json.loads(out.getvalue() or "null"), None if code else self.list)
             self.assertEqual(bool(told.getvalue()), bool(code))

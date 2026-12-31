@@ -21,6 +21,7 @@ import re
 import subprocess
 import sys
 from collections.abc import Iterator
+from itertools import pairwise
 from pathlib import Path
 
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})\s*(\S*)")
@@ -74,7 +75,7 @@ def cells(line: str) -> int:
 def tables(prose: list[Line]) -> Iterator[Line]:
     """A row that has more or fewer cells than the head of its table."""
     wanted = 0
-    for (_, before), (number, line) in zip(prose, prose[1:]):
+    for (_, before), (number, line) in pairwise(prose):
         if "|" in before and "|" in line and RULE.match(line):
             wanted = cells(before)
         elif not line.strip().startswith("|"):

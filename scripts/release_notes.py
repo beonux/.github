@@ -20,9 +20,9 @@ from pathlib import Path
 def highlights(changelog: str, version: str, trial: bool) -> list[str]:
     """The highlights of this version. A trial also takes those that have no version yet."""
     wanted = [version] + ["Unreleased"] * trial
-    parts = dict(re.findall(r"^## \[([^]]+)\][^\n]*\n(.*?)(?=^## |\Z)", changelog, re.M | re.S))
+    parts = dict(re.findall(r"^## \[([^]]+)\][^\n]*\n(.*?)(?=^## |\Z)", changelog, re.MULTILINE | re.DOTALL))
     section = next((parts[name] for name in wanted if "### Highlights\n" in parts.get(name, "")), "")
-    found = re.findall(r"^\* \*\*[^*]+\*\*: .+$", section.partition("### Highlights\n")[2].partition("\n#")[0], re.M)
+    found = re.findall(r"^\* \*\*[^*]+\*\*: .+$", section.partition("### Highlights\n")[2].partition("\n#")[0], re.MULTILINE)
     if not 2 <= len(found) <= 4:
         raise SystemExit(f"CHANGELOG.md: {version} has {len(found)} highlights, and a release has two to four")
     return found
@@ -31,7 +31,7 @@ def highlights(changelog: str, version: str, trial: bool) -> list[str]:
 def notes(name: str, version: str, generated: str | None, folder: Path = Path()) -> str:
     """The whole text."""
     changed, _, link = (generated or "").partition("**Full Changelog**")
-    changed = re.sub(r"<!--.*?-->", "", changed, flags=re.S).strip()
+    changed = re.sub(r"<!--.*?-->", "", changed, flags=re.DOTALL).strip()
     first = highlights((folder / "CHANGELOG.md").read_text(encoding="utf-8"), version, generated is None)
     sums = (folder / os.environ.get("DIST", "dist") / "SHA256SUMS").read_text(encoding="utf-8").strip()
     return (

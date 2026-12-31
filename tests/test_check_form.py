@@ -57,9 +57,12 @@ class TestForm(unittest.TestCase):
             said = subprocess.CompletedProcess([], 0, stdout="good.md\0bad.md\0")
             for words, code, last in (([], 1, "form: 2 pages, 1 faults"), (["--except", "bad.md"], 0, "form: 1 pages, 0 faults")):
                 out = io.StringIO()
-                with mock.patch.object(subprocess, "run", return_value=said), mock.patch.object(sys, "argv", ["x", *words]):
-                    with contextlib.redirect_stdout(out):
-                        self.assertEqual(form.main(), code)
+                with (
+                    mock.patch.object(subprocess, "run", return_value=said),
+                    mock.patch.object(sys, "argv", ["x", *words]),
+                    contextlib.redirect_stdout(out),
+                ):
+                    self.assertEqual(form.main(), code)
                 self.assertEqual(out.getvalue().splitlines()[-1], last)
 
     def test_it_runs_as_a_program(self):

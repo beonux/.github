@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Highlights
 
 * **One page for all of Beonux**: every repository with one sentence and a link, in one place.
-* **Checks that anyone can repeat**: `make check` follows every link and compares every name and number in the repository.
+* **Checks that anyone can repeat**: `make check` follows every link between our files and compares every name and number in the repository.
 
 ### Changes
 
@@ -15,7 +15,7 @@ All notable changes to this project will be documented in this file.
 - Read every command on every page of the documentation in `make check`, not only on four pages, and hold the licence of every file in CI.
 - Take out 56 drawn panels, their pictures and the preview. No page showed them, and some of their sentences were no longer true.
 - List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
-- Check every link in the Markdown files in `make check`.
+- Check every link between our Markdown files in `make check`.
 - Show how to check who signed the work, with the public keys in `KEYS.asc`.
 - Check the style and the format of the Python code in CI.
 - Initial `v0.0.1` release.

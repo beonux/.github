@@ -36,7 +36,7 @@ to one exact version by its commit.
 
 | What could happen | What stops it | Where to see it |
 | :--- | :--- | :--- |
-| The page sends a reader to a wrong repository | `make check` writes the page from one file again, and follows every link | `tools/build.py`, `scripts/check_links.py` |
+| The page sends a reader to a wrong repository | `make check` writes the page from one file again, and follows every link between our files. A person opens the others | `tools/build.py`, `scripts/check_links.py` |
 | A tool of the build is replaced | Each action and each package is fixed to a commit or a checksum, and their number may only get smaller | `docs/DEPENDENCIES.md` |
 | Someone changes our work under our name | The owner signs what enters a release branch, and the public keys are in the repository | [Check who signed it](VERIFYING.md) |
 | A job of GitHub does more than it has to | Each job names its rights, and reads only unless it says why | `.github/workflows/` |

@@ -83,7 +83,7 @@ Viewing the tour needs only a browser. To regenerate the profile locally, instal
 make check
 ```
 
-This writes the [profile page](profile/README.md) again and checks every link, name and number in the repository.
+This writes the [profile page](profile/README.md) again and checks every name, every number and every link between our files. It does not ask other websites.
 
 ---
 

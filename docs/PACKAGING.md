@@ -2,6 +2,8 @@
 
 # Packaging .github
 
+Nobody packages this repository: GitHub shows it as the profile of Beonux, and uses its rules for every repository that has none of its own. So there is no recipe for a distribution, and none is missing.
+
 Nothing is released yet. The names below are those that a release will have.
 
 ## What a release has

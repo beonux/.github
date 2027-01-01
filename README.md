@@ -173,7 +173,7 @@ Beonux builds on Arch Linux with the CachyOS kernel. The system keeps `/usr` on 
 | :--- | :--- | :--- |
 | `beonux-v3_0.0.1.raw.zst` | Compatible Intel and AMD PCs, including some Intel Macs | Check the full v3 instruction set, UEFI, Wi-Fi, keyboard and storage support. Apple silicon uses a different architecture. |
 
-This is the only image of 0.0.1. It is for AMD Zen 4 and Zen 5 as well.
+This is the only image of 0.0.1. It is for AMD Zen 4 and Zen 5 as well. NVIDIA cards are not supported yet.
 
 A/B recovery is a design goal for this preview. The boot entry allows three tries. The health service checks that the greeter service is active and that no units have failed before boot approval. A working desktop, two suitable slots and successful fallback still need a test on the target image. Keep a separate backup of your files.
 

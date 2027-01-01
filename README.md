@@ -60,7 +60,7 @@
 
 ## Install
 
-**First visit?** [Watch the desktop](https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif) or [read the live USB guide](https://github.com/beonux/beonux-core/blob/main/docs/LIVE-ISO.md). Version 0.0.1 is a source preview. The tour shows a running shell. A verified public ISO is still pending.
+**First visit?** [Watch the desktop](https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif) or [read the USB guide](https://github.com/beonux/beonux-core/blob/main/docs/LIVE-ISO.md).
 
 To work on the organisation profile, clone its sources.
 

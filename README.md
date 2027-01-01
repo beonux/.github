@@ -118,8 +118,8 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | [beonux-clock](https://github.com/beonux/beonux-clock) | Clock: world times, alarms, a stopwatch and timers. In preparation. | Apps |
 | [beonux-qr](https://github.com/beonux/beonux-qr) | QR codes, as a Rust library. | System |
 | [beonux-passkey](https://github.com/beonux/beonux-passkey) | Passkeys kept on the computer. In preparation. | System |
-| [beonux-decisions](https://github.com/beonux/beonux-decisions) | The rules for updates and for going back, with their proofs. | System |
-| [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Updates: look for one, try it, keep it or go back. | Maintenance |
+| [beonux-decisions](https://github.com/beonux/beonux-decisions) | The rules for updates and for erasing a disk, with their proofs. | System |
+| [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Updates: look for one and install it. | Maintenance |
 | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Tools that repair a computer that does not start. | Maintenance |
 | [beonux-press](https://github.com/beonux/beonux-press) | Pictures, artwork and facts for reviewers. | Project |
 | [beonux-inventory](https://github.com/beonux/beonux-inventory) | Search everything that Beonux is made of. | System |
@@ -134,7 +134,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | :--- | :--- | :--- |
 | System image | Take the image and inspect the protected system files | Build recipe |
 | Live USB | Try the desktop before choosing a disk | Preview |
-| Updates | Install a new version, try it once and go back if it fails | Tested in a virtual machine for each image |
+| Updates | Install a new version; the one before starts if the new one cannot | Tested in a virtual machine for each image |
 | Desktop | Find an app or switch between Dusk and Porcelain | Works; the pictures show an older version |
 | Icons | Recognise the same controls in either palette | Separate artwork licence |
 | First login | Start with familiar shortcuts and keep your own changes | Default files |
@@ -171,7 +171,7 @@ Beonux builds on Arch Linux with the CachyOS kernel. The system keeps `/usr` on 
 
 | Start with | Intended hardware | Check before booting |
 | :--- | :--- | :--- |
-| `beonux-v3_0.0.1.raw.zst` | Compatible Intel and AMD PCs, including some Intel Macs | Check the full v3 instruction set, UEFI, Wi-Fi, keyboard and storage support. Apple silicon uses a different architecture. |
+| `beonux-v0.0.1.raw.xz` | Compatible Intel and AMD PCs, including some Intel Macs | Check the full v3 instruction set, UEFI, Wi-Fi, keyboard and storage support. Apple silicon uses a different architecture. |
 
 This is the only image of 0.0.1. It is for AMD Zen 4 and Zen 5 as well. NVIDIA cards are not supported yet.
 

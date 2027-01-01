@@ -13,7 +13,7 @@ repos = [
   { name = "beonux-recovery", text = "Inspect the EFI recovery tools for boot slots and Btrfs snapshots." },
   { name = "beonux-plymouth", text = "See the Beonux boot splash." },
   { name = "beonux-upgrade", text = "Check the installed version and review the next boot." },
-  { name = "beonux-decisions", text = "Read the rules for updates and rollback, and their proofs." },
+  { name = "beonux-decisions", text = "Read the rules for updates and for erasing a disk, and their proofs." },
   { name = "beonux-ai", text = "Meet the offline assistant, off until you turn it on." },
   { name = "beonux-settings", text = "Find every setting of the desktop in one app." },
   { name = "beonux-passkey", text = "Passkeys kept on the computer. In preparation." },

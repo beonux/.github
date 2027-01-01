@@ -24,7 +24,7 @@ Your windows sit in one row, and keep their width. Open the launcher, check your
 - [beonux-recovery](https://github.com/beonux/beonux-recovery): Inspect the EFI recovery tools for boot slots and Btrfs snapshots.
 - [beonux-plymouth](https://github.com/beonux/beonux-plymouth): See the Beonux boot splash.
 - [beonux-upgrade](https://github.com/beonux/beonux-upgrade): Check the installed version and review the next boot.
-- [beonux-decisions](https://github.com/beonux/beonux-decisions): Read the rules for updates and rollback, and their proofs.
+- [beonux-decisions](https://github.com/beonux/beonux-decisions): Read the rules for updates and for erasing a disk, and their proofs.
 - [beonux-ai](https://github.com/beonux/beonux-ai): Meet the offline assistant, off until you turn it on.
 - [beonux-settings](https://github.com/beonux/beonux-settings): Find every setting of the desktop in one app.
 - [beonux-passkey](https://github.com/beonux/beonux-passkey): Passkeys kept on the computer. In preparation.

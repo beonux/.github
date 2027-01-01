@@ -132,7 +132,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| System image | Choose a CPU profile and inspect the protected system files | Build recipe |
+| System image | Take the image and inspect the protected system files | Build recipe |
 | Live USB | Try the desktop before choosing a disk | Preview |
 | Updates | Check the running version and the next boot | Integration testing |
 | Desktop | Find an app or switch between Dusk and Porcelain | Recorded before Beonux had its own window manager |
@@ -167,14 +167,13 @@ See [how to measure it](docs/BENCHMARKS.md).
 
 ### One core. Your files stay yours.
 
-Beonux builds on Arch Linux with the CachyOS kernel and CPU-specific packages. The system keeps `/usr` on read-only EROFS with dm-verity integrity checks. Btrfs keeps `/home` and `/var` writable. That split lets you add tools and keep your documents without editing the system image.
+Beonux builds on Arch Linux with the CachyOS kernel. The system keeps `/usr` on read-only EROFS with dm-verity integrity checks. Btrfs keeps `/home` and `/var` writable. That split lets you add tools and keep your documents without editing the system image.
 
 | Start with | Intended hardware | Check before booting |
 | :--- | :--- | :--- |
-| `x86-64-v3` | Compatible Intel and AMD PCs, including some Intel Macs | Check the full v3 instruction set, UEFI, Wi-Fi, keyboard and storage support. Apple silicon uses a different architecture. |
-| `znver4` | AMD Zen 4 and Zen 5 | Check the processor model and firmware settings. |
+| `beonux-v3_0.0.1.raw.zst` | Compatible Intel and AMD PCs, including some Intel Macs | Check the full v3 instruction set, UEFI, Wi-Fi, keyboard and storage support. Apple silicon uses a different architecture. |
 
-These are the two starting points. The source also contains an x86-64-v4 profile and an optional NVIDIA configuration.
+This is the only image of 0.0.1. It is for AMD Zen 4 and Zen 5 as well.
 
 A/B recovery is a design goal for this preview. The boot entry allows three tries. The health service checks that the greeter service is active and that no units have failed before boot approval. A working desktop, two suitable slots and successful fallback still need a test on the target image. Keep a separate backup of your files.
 

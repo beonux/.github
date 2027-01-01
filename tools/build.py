@@ -45,7 +45,7 @@ def build_readme(cfg: dict) -> str:
     for pillar in cfg["pillars"]:
         lines.extend([f"### {pillar['eyebrow']}", ""])
         for repo in pillar["repos"]:
-            lines.append(f"- [{repo['name']}]({project_url(gh, repo['name'])}) — {repo['text']}")
+            lines.append(f"- [{repo['name']}]({project_url(gh, repo['name'])}): {repo['text']}")
         lines.append("")
     return "\n".join(lines)
 

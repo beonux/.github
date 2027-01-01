@@ -20,42 +20,42 @@ Your windows sit in one row, and keep their width. Open the launcher, check your
 
 ### Core OS & Installer
 
-- [beonux-core](https://github.com/beonux/beonux-core) — Build the system that you start from a USB stick or install.
-- [beonux-recovery](https://github.com/beonux/beonux-recovery) — Inspect the EFI recovery tools for boot slots and Btrfs snapshots.
-- [beonux-plymouth](https://github.com/beonux/beonux-plymouth) — See the Beonux boot splash.
-- [beonux-upgrade](https://github.com/beonux/beonux-upgrade) — Check the installed version and review the next boot.
-- [beonux-decisions](https://github.com/beonux/beonux-decisions) — Read the rules for updates and rollback, and their proofs.
-- [beonux-ai](https://github.com/beonux/beonux-ai) — Meet the offline assistant, off until you turn it on.
-- [beonux-settings](https://github.com/beonux/beonux-settings) — Find every setting of the desktop in one app.
-- [beonux-passkey](https://github.com/beonux/beonux-passkey) — Passkeys kept on the computer. In preparation.
-- [beonux-inventory](https://github.com/beonux/beonux-inventory) — Search everything that Beonux is made of.
-- [beonux-mac](https://github.com/beonux/beonux-mac) — A Mac app that puts Beonux beside macOS. In preparation.
+- [beonux-core](https://github.com/beonux/beonux-core): Build the system that you start from a USB stick or install.
+- [beonux-recovery](https://github.com/beonux/beonux-recovery): Inspect the EFI recovery tools for boot slots and Btrfs snapshots.
+- [beonux-plymouth](https://github.com/beonux/beonux-plymouth): See the Beonux boot splash.
+- [beonux-upgrade](https://github.com/beonux/beonux-upgrade): Check the installed version and review the next boot.
+- [beonux-decisions](https://github.com/beonux/beonux-decisions): Read the rules for updates and rollback, and their proofs.
+- [beonux-ai](https://github.com/beonux/beonux-ai): Meet the offline assistant, off until you turn it on.
+- [beonux-settings](https://github.com/beonux/beonux-settings): Find every setting of the desktop in one app.
+- [beonux-passkey](https://github.com/beonux/beonux-passkey): Passkeys kept on the computer. In preparation.
+- [beonux-inventory](https://github.com/beonux/beonux-inventory): Search everything that Beonux is made of.
+- [beonux-mac](https://github.com/beonux/beonux-mac): A Mac app that puts Beonux beside macOS. In preparation.
 
 ### Desktop & Design
 
-- [beonux-shell](https://github.com/beonux/beonux-shell) — Open apps, switch workspaces and change the light.
-- [beonux-makiniri](https://github.com/beonux/beonux-makiniri) — The window manager of Beonux, and a Mac app with the same layout.
-- [beonux-icons](https://github.com/beonux/beonux-icons) — Find the same symbols in Dusk and Porcelain.
-- [beonux-wallpapers](https://github.com/beonux/beonux-wallpapers) — Take a wallpaper, in light and dark, and use it as you like.
-- [beonux-fonts](https://github.com/beonux/beonux-fonts) — Get Beonux Sans, its terminal cut and the language fonts.
-- [beonux-typography](https://github.com/beonux/beonux-typography) — How Beonux uses type, as a website in English and French.
+- [beonux-shell](https://github.com/beonux/beonux-shell): Open apps, switch workspaces and change the light.
+- [beonux-makiniri](https://github.com/beonux/beonux-makiniri): The window manager of Beonux, and a Mac app with the same layout.
+- [beonux-icons](https://github.com/beonux/beonux-icons): Find the same symbols in Dusk and Porcelain.
+- [beonux-wallpapers](https://github.com/beonux/beonux-wallpapers): Take a wallpaper, in light and dark, and use it as you like.
+- [beonux-fonts](https://github.com/beonux/beonux-fonts): Get Beonux Sans, its terminal cut and the language fonts.
+- [beonux-typography](https://github.com/beonux/beonux-typography): How Beonux uses type, as a website in English and French.
 
 ### Apps
 
-- [beonux-preview](https://github.com/beonux/beonux-preview) — Pictures and PDF files. In preparation.
-- [beonux-video](https://github.com/beonux/beonux-video) — Video Player. In preparation.
-- [beonux-music](https://github.com/beonux/beonux-music) — Audio Player. In preparation.
-- [beonux-terminal](https://github.com/beonux/beonux-terminal) — Terminal, for people who type commands. In preparation.
-- [beonux-calculator](https://github.com/beonux/beonux-calculator) — Calculator, with exact fractions, units and a list of sums. In preparation.
-- [beonux-calendar](https://github.com/beonux/beonux-calendar) — Calendar, kept in one file on the computer. In preparation.
-- [beonux-clock](https://github.com/beonux/beonux-clock) — Clock: world times, alarms, a stopwatch and timers. In preparation.
-- [beonux-common](https://github.com/beonux/beonux-common) — The code that the Beonux apps share. In preparation.
-- [beonux-qr](https://github.com/beonux/beonux-qr) — QR codes, as a Rust library.
+- [beonux-preview](https://github.com/beonux/beonux-preview): Pictures and PDF files. In preparation.
+- [beonux-video](https://github.com/beonux/beonux-video): Video Player. In preparation.
+- [beonux-music](https://github.com/beonux/beonux-music): Audio Player. In preparation.
+- [beonux-terminal](https://github.com/beonux/beonux-terminal): Terminal, for people who type commands. In preparation.
+- [beonux-calculator](https://github.com/beonux/beonux-calculator): Calculator, with exact fractions, units and a list of sums. In preparation.
+- [beonux-calendar](https://github.com/beonux/beonux-calendar): Calendar, kept in one file on the computer. In preparation.
+- [beonux-clock](https://github.com/beonux/beonux-clock): Clock: world times, alarms, a stopwatch and timers. In preparation.
+- [beonux-common](https://github.com/beonux/beonux-common): The code that the Beonux apps share. In preparation.
+- [beonux-qr](https://github.com/beonux/beonux-qr): QR codes, as a Rust library.
 
 ### Guides & community
 
-- [beonux-press](https://github.com/beonux/beonux-press) — Check facts, images and review notes before publication.
-- [beonux-i18n](https://github.com/beonux/beonux-i18n) — Help Beonux speak your language.
-- [beonux.github.io](https://github.com/beonux/beonux.github.io) — Explore the website and see how the desktop works.
-- [beonux-wiki](https://github.com/beonux/beonux-wiki) — Read the handbook, from the first boot to troubleshooting.
-- [.github](https://github.com/beonux/.github) — Edit this profile.
+- [beonux-press](https://github.com/beonux/beonux-press): Check facts, images and review notes before publication.
+- [beonux-i18n](https://github.com/beonux/beonux-i18n): Help Beonux speak your language.
+- [beonux.github.io](https://github.com/beonux/beonux.github.io): Explore the website and see how the desktop works.
+- [beonux-wiki](https://github.com/beonux/beonux-wiki): Read the handbook, from the first boot to troubleshooting.
+- [.github](https://github.com/beonux/.github): Edit this profile.

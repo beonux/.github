@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Refuse a release whose tag is on a commit that is not on `main`.
 - Name every repository on the profile, 13 more than before, and compare the profile, the README and the script that verifies them all in `make test`.
 - Read every command on every page of the documentation in `make check`, not only on four pages, and hold the licence of every file in CI.
 - Take out 56 drawn panels, their pictures and the preview. No page showed them, and some of their sentences were no longer true.
@@ -18,7 +19,6 @@ All notable changes to this project will be documented in this file.
 - Check every link between our Markdown files in `make check`.
 - Show how to check who signed the work, with the public keys in `KEYS.asc`.
 - Check the style and the format of the Python code in CI.
-- Initial `v0.0.1` release.
 - Keep every program within 500 lines and every function within 60, held by a test.
 - Every line of every Python program runs in a test, held by CI. The old check left out five programs, and 46% of the lines were run.
 - Take out the Lean proofs that were copied from another repository and proved nothing about this one.

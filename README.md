@@ -118,11 +118,11 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | [beonux-clock](https://github.com/beonux/beonux-clock) | Clock: world times, alarms, a stopwatch and timers. In preparation. | Apps |
 | [beonux-qr](https://github.com/beonux/beonux-qr) | QR codes, as a Rust library. | System |
 | [beonux-passkey](https://github.com/beonux/beonux-passkey) | Passkeys kept on the computer. In preparation. | System |
-| [beonux-inventory](https://github.com/beonux/beonux-inventory) | Search everything that Beonux is made of. | System |
 | [beonux-decisions](https://github.com/beonux/beonux-decisions) | The rules for updates and for going back, with their proofs. | System |
 | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Updates: look for one, try it, keep it or go back. | Maintenance |
 | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Tools that repair a computer that does not start. | Maintenance |
 | [beonux-press](https://github.com/beonux/beonux-press) | Pictures, artwork and facts for reviewers. | Project |
+| [beonux-inventory](https://github.com/beonux/beonux-inventory) | Search everything that Beonux is made of. | System |
 | [beonux-i18n](https://github.com/beonux/beonux-i18n) | The words of every translation, their style rules and one check. | Project |
 | [.github](https://github.com/beonux/.github) | The page of the organisation and the rules of the community. | Project |
 
@@ -134,8 +134,8 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | :--- | :--- | :--- |
 | System image | Take the image and inspect the protected system files | Build recipe |
 | Live USB | Try the desktop before choosing a disk | Preview |
-| Updates | Check the running version and the next boot | Integration testing |
-| Desktop | Find an app or switch between Dusk and Porcelain | Recorded before Beonux had its own window manager |
+| Updates | Install a new version, try it once and go back if it fails | Tested in a virtual machine for each image |
+| Desktop | Find an app or switch between Dusk and Porcelain | Works; the pictures show an older version |
 | Icons | Recognise the same controls in either palette | Separate artwork licence |
 | First login | Start with familiar shortcuts and keep your own changes | Default files |
 
@@ -157,7 +157,7 @@ See [the comparison](docs/COMPARISON.md) for the evidence and limits.
 
 | Scenario | Result | Environment |
 | :--- | ---: | :--- |
-| USB boot to a usable desktop | 60-second target, unmeasured | Record hardware, firmware and USB model |
+| USB boot to a usable launcher | Not measured yet (target: 60 seconds) | None yet |
 
 See [how to measure it](docs/BENCHMARKS.md).
 
@@ -175,13 +175,13 @@ Beonux builds on Arch Linux with the CachyOS kernel. The system keeps `/usr` on 
 
 This is the only image of 0.0.1. It is for AMD Zen 4 and Zen 5 as well. NVIDIA cards are not supported yet.
 
-A/B recovery is a design goal for this preview. The boot entry allows three tries. The health service checks that the greeter service is active and that no units have failed before boot approval. A working desktop, two suitable slots and successful fallback still need a test on the target image. Keep a separate backup of your files.
+An update goes into a second slot, and the version you use stays. A new version that does not start well gives way to the one before. Each image goes through both in a virtual machine; a real computer has not done it yet. The check does not tell whether you can sign in, so keep a separate backup of your files.
 
 ### Give your windows room
 
 Open a terminal with **Super + Enter** and your files with **Super + Alt + E**. They open side by side. Open another app and the row grows sideways. Your first two windows keep their width. Go along the row with **Super + Alt + Left** and **Super + Alt + Right**, or see everything with **Super + Tab**. Super is the key with a logo beside Alt. On a Mac keyboard it is Command.
 
-Use **Super + Alt + Space** for the control centre. In **Settings → Appearance → Theme & colors**, choose Dusk for a dark room or Porcelain for daylight. Contrast, transparency and motion have separate switches.
+Use **Super + Alt + Space** for the control centre. In **System Settings → Appearance**, choose dark for a dark room or light for daylight. Contrast and motion have separate switches under **Accessibility**.
 
 ### Keep the tools you like
 
